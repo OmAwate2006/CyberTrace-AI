@@ -1,0 +1,64 @@
+{
+  "tool": "prepare_cicids2017_dataset.py",
+  "stage": "6.5-Step2D",
+  "prepared_at": "2026-11-12T11:42:30.485413+00:00",
+  "source": {
+    "file": "C:\\Users\\OM AWATE\\Documents\\AI-Powered Cybersecurity Incident Investigation\\datasets\\raw\\cicids2017\\Friday-PortScan-sample.csv",
+    "size_bytes": 838679,
+    "sha256": "7121d5923b5b4b13597bd383fc407c1c95f4767313483f68628b7cd7febd1068",
+    "origin": "CICIDS2017 - Canadian Institute for Cybersecurity (CIC/UNB)",
+    "original_url": "https://www.unb.ca/cic/datasets/ids-2017.html",
+    "mirror": "HuggingFace: c01dsnap/CIC-IDS2017",
+    "file_in_mirror": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv"
+  },
+  "output": {
+    "file": "C:\\Users\\OM AWATE\\Documents\\AI-Powered Cybersecurity Incident Investigation\\datasets\\prepared\\cicids2017\\cicids2017_network_flows_prepared.csv",
+    "size_bytes": 460521,
+    "sha256": "89aa40c29b22c173ce7d9863ef59b0c66fa8c66efca9c81a5bdd945fba58ef0d"
+  },
+  "statistics": {
+    "rows_read": 3000,
+    "rows_written": 3000,
+    "rows_failed": 0,
+    "label_distribution": {
+      "BENIGN": 1500,
+      "PortScan": 1500
+    },
+    "selected_columns_count": 31,
+    "output_column_names": [
+      "destination_port",
+      "flow_duration",
+      "total_fwd_packets",
+      "total_backward_packets",
+      "total_length_of_fwd_packets",
+      "total_length_of_bwd_packets",
+      "flow_bytes_per_s",
+      "flow_packets_per_s",
+      "flow_iat_mean",
+      "flow_iat_std",
+      "flow_iat_max",
+      "flow_iat_min",
+      "fwd_psh_flags",
+      "bwd_psh_flags",
+      "fwd_packets_per_s",
+      "bwd_packets_per_s",
+      "min_packet_length",
+      "max_packet_length",
+      "packet_length_mean",
+      "packet_length_std",
+      "packet_length_variance",
+      "fin_flag_count",
+      "syn_flag_count",
+      "rst_flag_count",
+      "psh_flag_count",
+      "ack_flag_count",
+      "urg_flag_count",
+      "average_packet_size",
+      "init_win_bytes_forward",
+      "init_win_bytes_backward",
+      "Label"
+    ]
+  },
+  "data_description": "Network flow records from the CICIDS2017 benchmark dataset, Friday session. Contains balanced BENIGN and PortScan traffic flows with 30 normalized feature columns. All numerical features are preserved as-is from the original CICFlowMeter output.",
+  "access_note": "The cicresearch.ca download portal requires a registration form (name, email, institution, job_title) \u2014 cannot be bypassed autonomously. This sample was obtained from the publicly accessible HuggingFace community mirror which serves the data at HTTP 200 without any registration gate or CAPTCHA."
+}

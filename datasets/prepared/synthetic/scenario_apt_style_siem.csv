@@ -1,0 +1,141 @@
+timestamp,event_id,source_ip,dest_ip,source_port,dest_port,protocol,event_type,severity,asset_id,user,action,details
+2026-10-11T00:30:51Z,SIEM-B-001,10.0.1.28,1.1.1.1,50050,443,HTTPS,NTP_Sync,LOW,PC-02,mfinch,ALLOW,Routine business activity: NTP_Sync to 1.1.1.1:443
+2026-10-11T00:31:13Z,SIEM-B-002,10.0.1.28,1.1.1.1,60709,53,DNS,DNS_Query,LOW,PC-02,mfinch,ALLOW,Routine business activity: DNS_Query to 1.1.1.1:53
+2026-10-11T00:32:28Z,SIEM-B-003,10.0.1.99,192.168.1.1,56886,80,HTTPS,Web_Access,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: Web_Access to 192.168.1.1:80
+2026-10-11T00:33:46Z,SIEM-B-004,10.0.1.15,10.0.0.10,51616,80,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine business activity: Web_Access to 10.0.0.10:80
+2026-10-11T00:34:18Z,SIEM-B-005,10.0.1.28,1.1.1.1,49416,123,NTP,NTP_Sync,LOW,PC-02,mfinch,ALLOW,Routine business activity: NTP_Sync to 1.1.1.1:123
+2026-10-11T00:34:46Z,SIEM-B-006,10.0.1.28,1.1.1.1,54139,443,HTTPS,Web_Access,LOW,PC-02,mfinch,ALLOW,Routine business activity: Web_Access to 1.1.1.1:443
+2026-10-11T00:35:20Z,SIEM-B-007,10.0.1.28,8.8.8.8,60444,53,DNS,Web_Access,LOW,PC-02,mfinch,ALLOW,Routine business activity: Web_Access to 8.8.8.8:53
+2026-10-11T00:36:08Z,SIEM-B-008,10.0.1.15,1.1.1.1,55134,443,HTTPS,NTP_Sync,LOW,PC-01,jdoe,ALLOW,Routine business activity: NTP_Sync to 1.1.1.1:443
+2026-10-11T00:36:46Z,SIEM-B-009,10.0.1.28,1.1.1.1,49932,80,HTTPS,Web_Access,LOW,PC-02,mfinch,ALLOW,Routine business activity: Web_Access to 1.1.1.1:80
+2026-10-11T00:37:13Z,SIEM-B-010,10.0.1.99,10.0.2.5,55744,53,DNS,Web_Access,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: Web_Access to 10.0.2.5:53
+2026-10-11T00:38:28Z,SIEM-B-011,10.0.1.15,192.168.1.1,53492,443,HTTPS,NTP_Sync,LOW,PC-01,jdoe,ALLOW,Routine business activity: NTP_Sync to 192.168.1.1:443
+2026-10-11T00:39:23Z,SIEM-B-012,10.0.1.28,10.0.2.5,56031,8080,HTTPS,NTP_Sync,LOW,PC-02,mfinch,ALLOW,Routine business activity: NTP_Sync to 10.0.2.5:8080
+2026-10-11T00:40:20Z,SIEM-B-013,10.0.1.99,192.168.1.1,59306,53,DNS,DNS_Query,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: DNS_Query to 192.168.1.1:53
+2026-10-11T00:41:02Z,SIEM-B-014,10.0.1.28,10.0.0.10,57695,80,HTTPS,NTP_Sync,LOW,PC-02,mfinch,ALLOW,Routine business activity: NTP_Sync to 10.0.0.10:80
+2026-10-11T00:41:54Z,SIEM-B-015,10.0.1.99,8.8.8.8,59034,443,HTTPS,Web_Access,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: Web_Access to 8.8.8.8:443
+2026-10-11T00:42:43Z,SIEM-B-016,10.0.1.15,8.8.8.8,64088,8080,HTTPS,NTP_Sync,LOW,PC-01,jdoe,ALLOW,Routine business activity: NTP_Sync to 8.8.8.8:8080
+2026-10-11T00:43:42Z,SIEM-B-017,10.0.1.15,8.8.8.8,63150,53,DNS,User_Auth_Success,LOW,PC-01,jdoe,LOGON,Routine business activity: User_Auth_Success to 8.8.8.8:53
+2026-10-11T00:44:33Z,SIEM-B-018,10.0.1.15,192.168.1.1,56544,80,HTTPS,NTP_Sync,LOW,PC-01,jdoe,ALLOW,Routine business activity: NTP_Sync to 192.168.1.1:80
+2026-10-11T00:45:41Z,SIEM-B-019,10.0.1.28,10.0.0.10,56402,8080,HTTPS,Web_Access,LOW,PC-02,mfinch,ALLOW,Routine business activity: Web_Access to 10.0.0.10:8080
+2026-10-11T00:46:20Z,SIEM-B-020,10.0.1.28,8.8.8.8,56603,53,DNS,DNS_Query,LOW,PC-02,mfinch,ALLOW,Routine business activity: DNS_Query to 8.8.8.8:53
+2026-10-11T00:47:10Z,SIEM-B-021,10.0.1.28,8.8.8.8,62388,8080,HTTPS,NTP_Sync,LOW,PC-02,mfinch,ALLOW,Routine business activity: NTP_Sync to 8.8.8.8:8080
+2026-10-11T00:47:43Z,SIEM-B-022,10.0.1.15,8.8.8.8,61049,123,NTP,User_Auth_Success,LOW,PC-01,jdoe,LOGON,Routine business activity: User_Auth_Success to 8.8.8.8:123
+2026-10-11T00:48:23Z,SIEM-B-023,10.0.1.99,192.168.1.1,54240,53,DNS,Web_Access,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: Web_Access to 192.168.1.1:53
+2026-10-11T00:49:34Z,SIEM-B-024,10.0.1.99,192.168.1.1,64611,443,HTTPS,DNS_Query,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: DNS_Query to 192.168.1.1:443
+2026-10-11T00:50:07Z,SIEM-B-025,10.0.1.99,10.0.0.10,49643,8080,HTTPS,NTP_Sync,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: NTP_Sync to 10.0.0.10:8080
+2026-10-11T00:51:13Z,SIEM-B-026,10.0.1.28,192.168.1.1,58360,443,HTTPS,DNS_Query,LOW,PC-02,mfinch,ALLOW,Routine business activity: DNS_Query to 192.168.1.1:443
+2026-10-11T00:51:55Z,SIEM-B-027,10.0.1.99,8.8.8.8,63488,8080,HTTPS,User_Auth_Success,LOW,JUMPBOX-DEV,secadmin,LOGON,Routine business activity: User_Auth_Success to 8.8.8.8:8080
+2026-10-11T00:53:00Z,SIEM-B-028,10.0.1.99,10.0.2.5,61794,123,NTP,User_Auth_Success,LOW,JUMPBOX-DEV,secadmin,LOGON,Routine business activity: User_Auth_Success to 10.0.2.5:123
+2026-10-11T00:54:08Z,SIEM-B-029,10.0.1.99,192.168.1.1,65324,80,HTTPS,User_Auth_Success,LOW,JUMPBOX-DEV,secadmin,LOGON,Routine business activity: User_Auth_Success to 192.168.1.1:80
+2026-10-11T00:55:24Z,SIEM-B-030,10.0.1.99,10.0.2.5,60289,123,NTP,NTP_Sync,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: NTP_Sync to 10.0.2.5:123
+2026-10-11T00:56:33Z,SIEM-B-031,10.0.1.99,10.0.0.10,55166,8080,HTTPS,User_Auth_Success,LOW,JUMPBOX-DEV,secadmin,LOGON,Routine business activity: User_Auth_Success to 10.0.0.10:8080
+2026-10-11T00:57:25Z,SIEM-B-032,10.0.1.99,1.1.1.1,54283,8080,HTTPS,NTP_Sync,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: NTP_Sync to 1.1.1.1:8080
+2026-10-11T00:57:55Z,SIEM-B-033,10.0.1.15,1.1.1.1,61036,8080,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine business activity: Web_Access to 1.1.1.1:8080
+2026-10-11T00:59:06Z,SIEM-B-034,10.0.1.99,8.8.8.8,63608,123,NTP,Web_Access,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: Web_Access to 8.8.8.8:123
+2026-10-11T01:00:13Z,SIEM-B-035,10.0.1.99,8.8.8.8,51947,8080,HTTPS,DNS_Query,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: DNS_Query to 8.8.8.8:8080
+2026-10-11T01:00:38Z,SIEM-B-036,10.0.1.99,8.8.8.8,62599,80,HTTPS,NTP_Sync,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: NTP_Sync to 8.8.8.8:80
+2026-10-11T01:01:51Z,SIEM-B-037,10.0.1.99,8.8.8.8,65283,53,DNS,NTP_Sync,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: NTP_Sync to 8.8.8.8:53
+2026-10-11T01:03:03Z,SIEM-B-038,10.0.1.15,192.168.1.1,57357,80,HTTPS,DNS_Query,LOW,PC-01,jdoe,ALLOW,Routine business activity: DNS_Query to 192.168.1.1:80
+2026-10-11T01:04:01Z,SIEM-B-039,10.0.1.99,10.0.0.10,64555,123,NTP,NTP_Sync,LOW,JUMPBOX-DEV,secadmin,ALLOW,Routine business activity: NTP_Sync to 10.0.0.10:123
+2026-10-11T01:04:34Z,SIEM-B-040,10.0.1.15,10.0.0.10,52267,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine business activity: Web_Access to 10.0.0.10:443
+2026-10-11T01:05:10Z,SIEM-A-001,198.51.100.45,10.0.0.10,41288,25,SMTP,Mail_Inbound,MEDIUM,MAIL-GW-01,billing@partner-invoice.org,RELAY,Inbound SMTP message with attachment INVOICE_OCT2026.pdf.exe recipient jdoe@enterprise.local
+2026-10-11T01:05:22Z,SIEM-A-002,198.51.100.99,10.0.1.15,50101,3389,RDP,Logon_Failure,MEDIUM,PC-01,jdoe,AUTH_FAILED,Failed authentication attempt #1: STATUS_LOGON_FAILURE
+2026-10-11T01:05:34Z,SIEM-A-003,198.51.100.99,10.0.1.15,50102,3389,RDP,Logon_Failure,MEDIUM,PC-01,jdoe,AUTH_FAILED,Failed authentication attempt #2: STATUS_LOGON_FAILURE
+2026-10-11T01:05:46Z,SIEM-A-004,198.51.100.99,10.0.1.15,50103,3389,RDP,Logon_Failure,MEDIUM,PC-01,jdoe,AUTH_FAILED,Failed authentication attempt #3: STATUS_LOGON_FAILURE
+2026-10-11T01:05:58Z,SIEM-A-005,198.51.100.99,10.0.1.15,50104,3389,RDP,Logon_Failure,MEDIUM,PC-01,jdoe,AUTH_FAILED,Failed authentication attempt #4: STATUS_LOGON_FAILURE
+2026-10-11T01:06:10Z,SIEM-A-006,198.51.100.99,10.0.1.15,50105,3389,RDP,Logon_Failure,MEDIUM,PC-01,jdoe,AUTH_FAILED,Failed authentication attempt #5: STATUS_LOGON_FAILURE
+2026-10-11T01:14:02Z,SIEM-A-007,10.0.1.15,198.51.100.45,51230,443,HTTPS,Process_Create,CRITICAL,PC-01,jdoe,EXECUTE,powershell.exe spawned with hidden window and base64 encoded payload
+2026-10-11T01:14:17Z,SIEM-A-008,10.0.1.15,198.51.100.45,51234,443,HTTPS,Network_Beacon,HIGH,PC-01,jdoe,ALLOW,Outbound persistent HTTPS C2 channel established with 198.51.100.45
+2026-10-11T01:14:56Z,SIEM-B-041,10.0.1.99,10.0.2.5,55397,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:15:38Z,SIEM-B-042,10.0.1.99,10.0.2.5,57923,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:16:17Z,SIEM-B-043,10.0.1.99,10.0.2.5,53782,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:16:32Z,SIEM-B-044,10.0.1.99,10.0.2.5,54825,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:16:57Z,SIEM-B-045,10.0.1.99,10.0.2.5,57313,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:17:32Z,SIEM-B-046,10.0.1.99,10.0.2.5,57630,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:17:57Z,SIEM-B-047,10.0.1.99,10.0.2.5,59849,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:18:29Z,SIEM-B-048,10.0.1.99,10.0.2.5,56512,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:19:11Z,SIEM-B-049,10.0.1.99,10.0.2.5,51470,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:19:42Z,SIEM-B-050,10.0.1.99,10.0.2.5,59760,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:20:16Z,SIEM-B-051,10.0.1.99,10.0.2.5,55839,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:20:50Z,SIEM-B-052,10.0.1.99,10.0.2.5,53947,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:21:18Z,SIEM-B-053,10.0.1.99,10.0.2.5,56871,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:21:54Z,SIEM-B-054,10.0.1.99,10.0.2.5,58750,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:22:17Z,SIEM-B-055,10.0.1.99,10.0.2.5,57075,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:22:54Z,SIEM-B-056,10.0.1.99,10.0.2.5,58216,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:23:19Z,SIEM-B-057,10.0.1.99,10.0.2.5,57668,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:23:56Z,SIEM-B-058,10.0.1.99,10.0.2.5,53515,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:24:19Z,SIEM-B-059,10.0.1.99,10.0.2.5,56672,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:24:35Z,SIEM-B-060,10.0.1.99,10.0.2.5,53201,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:25:08Z,SIEM-B-061,10.0.1.99,10.0.2.5,57647,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:25:49Z,SIEM-B-062,10.0.1.99,10.0.2.5,56462,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:26:08Z,SIEM-B-063,10.0.1.99,10.0.2.5,52955,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:26:42Z,SIEM-B-064,10.0.1.99,10.0.2.5,50847,389,LDAP,LDAP_Query,LOW,JUMPBOX-DEV,secadmin,SEARCH,Active Directory health check query
+2026-10-11T01:29:10Z,SIEM-A-009,10.0.1.15,10.0.1.15,0,0,LOCAL,LSASS_Access,CRITICAL,PC-01,SYSTEM,SUSPICIOUS,svchost_fake.exe requested PROCESS_VM_READ access to lsass.exe memory
+2026-10-11T01:38:40Z,SIEM-A-010,10.0.1.15,10.0.1.28,52184,445,SMB,Logon_Type_3,HIGH,PC-02,Administrator,AUTHENTICATE,Network logon using NTLM hash originating from PC-01 (10.0.1.15)
+2026-10-11T01:39:00Z,SIEM-A-011,10.0.1.15,10.0.1.28,52185,445,SMB,Remote_Service_Install,CRITICAL,PC-02,Administrator,CREATE_SERVICE,PsExec service PSEXESVC installed on PC-02
+2026-10-11T01:39:39Z,SIEM-B-065,10.0.1.28,10.0.2.5,55462,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:40:15Z,SIEM-B-066,10.0.1.28,10.0.2.5,54479,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:40:59Z,SIEM-B-067,10.0.1.28,10.0.2.5,57892,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:41:58Z,SIEM-B-068,10.0.1.28,10.0.2.5,53404,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:42:36Z,SIEM-B-069,10.0.1.28,10.0.2.5,57289,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:43:22Z,SIEM-B-070,10.0.1.28,10.0.2.5,57230,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:44:10Z,SIEM-B-071,10.0.1.28,10.0.2.5,51280,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:44:57Z,SIEM-B-072,10.0.1.28,10.0.2.5,53818,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:45:55Z,SIEM-B-073,10.0.1.28,10.0.2.5,52852,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:46:16Z,SIEM-B-074,10.0.1.28,10.0.2.5,54999,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:47:13Z,SIEM-B-075,10.0.1.28,10.0.2.5,54622,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:47:34Z,SIEM-B-076,10.0.1.28,10.0.2.5,52275,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:48:14Z,SIEM-B-077,10.0.1.28,10.0.2.5,55171,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:49:12Z,SIEM-B-078,10.0.1.28,10.0.2.5,51287,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:49:43Z,SIEM-B-079,10.0.1.28,10.0.2.5,54949,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:50:04Z,SIEM-B-080,10.0.1.28,10.0.2.5,56208,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:50:39Z,SIEM-B-081,10.0.1.28,10.0.2.5,54724,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:51:30Z,SIEM-B-082,10.0.1.28,10.0.2.5,51115,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:52:24Z,SIEM-B-083,10.0.1.28,10.0.2.5,55717,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T01:53:06Z,SIEM-B-084,10.0.1.28,10.0.2.5,51695,88,Kerberos,TGS_Request,LOW,PC-02,mfinch,TICKET_GRANT,Routine Kerberos ticket grant for CIFS share
+2026-10-11T02:05:12Z,SIEM-A-012,10.0.1.28,10.0.2.5,5985,5985,WinRM,Remote_Exec,CRITICAL,SERVER-01,svc_backup,ELEVATE,wmic process call create invoked via WinRM session from PC-02
+2026-10-11T02:18:04Z,SIEM-A-013,10.0.2.5,10.0.2.5,0,0,RPC,DCSync_Query,CRITICAL,SERVER-01,SYSTEM,EXPLOIT,Directory replication DS-Get-Changes request issued without domain controller context
+2026-10-11T02:22:30Z,SIEM-A-014,10.0.2.5,10.0.3.100,54100,1433,TDS,DB_Bulk_Select,HIGH,DATABASE,db_owner,QUERY,SELECT * FROM customer_pii; SELECT * FROM credit_cards
+2026-10-11T02:33:45Z,SIEM-A-015,10.0.3.100,198.51.100.45,49812,443,TLS,Data_Exfiltration,CRITICAL,DATABASE,postgres,BURST_SEND,4.8GB outbound egress burst directed to external IP 198.51.100.45
+2026-10-11T02:34:13Z,SIEM-B-085,10.0.1.15,192.168.1.1,63801,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:34:31Z,SIEM-B-086,10.0.1.15,192.168.1.1,61190,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:35:00Z,SIEM-B-087,10.0.1.15,192.168.1.1,52793,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:35:31Z,SIEM-B-088,10.0.1.15,192.168.1.1,58263,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:35:49Z,SIEM-B-089,10.0.1.15,192.168.1.1,55009,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:36:27Z,SIEM-B-090,10.0.1.15,192.168.1.1,52496,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:36:51Z,SIEM-B-091,10.0.1.15,192.168.1.1,63388,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:37:14Z,SIEM-B-092,10.0.1.15,192.168.1.1,58245,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:38:07Z,SIEM-B-093,10.0.1.15,192.168.1.1,61168,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:38:40Z,SIEM-B-094,10.0.1.15,192.168.1.1,60445,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:39:14Z,SIEM-B-095,10.0.1.15,192.168.1.1,54122,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:40:00Z,SIEM-B-096,10.0.1.15,192.168.1.1,63156,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:40:51Z,SIEM-B-097,10.0.1.15,192.168.1.1,63365,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:41:50Z,SIEM-B-098,10.0.1.15,192.168.1.1,58997,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:42:28Z,SIEM-B-099,10.0.1.15,192.168.1.1,60006,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:42:45Z,SIEM-B-100,10.0.1.15,192.168.1.1,61287,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:43:16Z,SIEM-B-101,10.0.1.15,192.168.1.1,61276,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:43:53Z,SIEM-B-102,10.0.1.15,192.168.1.1,63931,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:44:42Z,SIEM-B-103,10.0.1.15,192.168.1.1,52072,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:45:01Z,SIEM-B-104,10.0.1.15,192.168.1.1,63170,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:45:36Z,SIEM-B-105,10.0.1.15,192.168.1.1,61304,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:46:17Z,SIEM-B-106,10.0.1.15,192.168.1.1,53301,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:46:40Z,SIEM-B-107,10.0.1.15,192.168.1.1,57211,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:47:06Z,SIEM-B-108,10.0.1.15,192.168.1.1,54680,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:47:40Z,SIEM-B-109,10.0.1.15,192.168.1.1,55720,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:47:55Z,SIEM-B-110,10.0.1.15,192.168.1.1,62548,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:48:18Z,SIEM-B-111,10.0.1.15,192.168.1.1,60665,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:48:34Z,SIEM-B-112,10.0.1.15,192.168.1.1,53550,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:49:30Z,SIEM-B-113,10.0.1.15,192.168.1.1,55088,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:49:49Z,SIEM-B-114,10.0.1.15,192.168.1.1,60715,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:50:38Z,SIEM-B-115,10.0.1.15,192.168.1.1,60699,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:51:17Z,SIEM-B-116,10.0.1.15,192.168.1.1,60591,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:51:57Z,SIEM-B-117,10.0.1.15,192.168.1.1,57847,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:52:44Z,SIEM-B-118,10.0.1.15,192.168.1.1,54277,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:53:24Z,SIEM-B-119,10.0.1.15,192.168.1.1,61716,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:54:04Z,SIEM-B-120,10.0.1.15,192.168.1.1,54182,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:54:24Z,SIEM-B-121,10.0.1.15,192.168.1.1,59274,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:54:45Z,SIEM-B-122,10.0.1.15,192.168.1.1,57874,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:55:32Z,SIEM-B-123,10.0.1.15,192.168.1.1,52574,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:56:31Z,SIEM-B-124,10.0.1.15,192.168.1.1,53424,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access
+2026-10-11T02:57:03Z,SIEM-B-125,10.0.1.15,192.168.1.1,57418,443,HTTPS,Web_Access,LOW,PC-01,jdoe,ALLOW,Routine corporate intranet portal access

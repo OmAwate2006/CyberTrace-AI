@@ -1,0 +1,40 @@
+{
+  "dataset_name": "CyberTrace AI Synthetic APT Demonstration Dataset",
+  "dataset_id": "CYBERTRACE-SYNTH-APT-01",
+  "dataset_type": "Synthetic (Deterministic)",
+  "generation_timestamp": "2026-11-12T14:38:32.470930Z",
+  "seed": 20261011,
+  "fictional_data_declaration": "NOTICE: All records, IP addresses, entity names, user credentials, and event sequences in this dataset are entirely fictional. They were deterministically synthesized to model an APT-style multi-hop lateral movement incident for academic evaluation. They do NOT represent real-world telemetry or operational security evidence.",
+  "files": [
+    {
+      "filename": "scenario_apt_style_siem.csv",
+      "relative_path": "datasets/prepared/synthetic/scenario_apt_style_siem.csv",
+      "format": "CSV",
+      "log_source": "SIEM_CSV",
+      "record_count": 140,
+      "size_bytes": 21747,
+      "sha256": "71cbde253d6db5abb8f66bce8a824f4a44e7858f0830b3047e2d5a5832c4df2e",
+      "description": "Multi-source normalized SIEM log capturing business traffic and 5-stage APT attack chain."
+    },
+    {
+      "filename": "scenario_apt_style_edr.json",
+      "relative_path": "datasets/prepared/synthetic/scenario_apt_style_edr.json",
+      "format": "JSON",
+      "log_source": "EDR",
+      "record_count": 113,
+      "size_bytes": 45929,
+      "sha256": "e1ba129084b2f815271d9027561b1246fa90ecbe29c829b0e36642cda495b7ef",
+      "description": "Windows EDR telemetry (NDJSON) recording process creation, LSASS dumping, and service installation."
+    },
+    {
+      "filename": "scenario_apt_style_syslog.log",
+      "relative_path": "datasets/prepared/synthetic/scenario_apt_style_syslog.log",
+      "format": "SYSLOG",
+      "log_source": "FIREWALL",
+      "record_count": 109,
+      "size_bytes": 20158,
+      "sha256": "782ef4cf8d90415d8ac9694eab451d9e22244835817170793adc5b20e76b62c5",
+      "description": "RFC 5424 formatted perimeter firewall and mail gateway events."
+    }
+  ]
+}

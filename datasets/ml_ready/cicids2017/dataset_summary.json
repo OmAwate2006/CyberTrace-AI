@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-08T13:42:59.388917+00:00",
+  "stage": "11.2",
+  "dataset_name": "CICIDS2017 Friday PortScan Prepared Sample (Cleaned)",
+  "original_source": {
+    "filename": "cicids2017_network_flows_prepared.csv",
+    "relative_path": "datasets/prepared/cicids2017/cicids2017_network_flows_prepared.csv",
+    "rows": 3000,
+    "columns": 31,
+    "size_bytes": 460521,
+    "sha256": "89aa40c29b22c173ce7d9863ef59b0c66fa8c66efca9c81a5bdd945fba58ef0d",
+    "label_distribution": {
+      "BENIGN": 1500,
+      "PortScan": 1500
+    }
+  },
+  "cleaning_summary": {
+    "nan_rows_found": 0,
+    "inf_rows_removed": 1,
+    "inf_columns": [
+      "flow_bytes_per_s",
+      "flow_packets_per_s"
+    ],
+    "conflicting_label_feature_groups": 0,
+    "exact_duplicate_feature_rows_removed": 48,
+    "duplicates_removed_by_label": {
+      "PortScan": 31,
+      "BENIGN": 17
+    },
+    "zero_variance_columns_removed": [
+      "bwd_psh_flags",
+      "rst_flag_count"
+    ],
+    "negative_sentinel_values_preserved": {
+      "flow_iat_min": 3,
+      "init_win_bytes_forward": 944,
+      "init_win_bytes_backward": 1075,
+      "note": "CICFlowMeter uses -1 as unset TCP window / sub-millisecond jitter sentinel; kept numeric for tree/robust scaling."
+    }
+  },
+  "cleaned_dataset": {
+    "filename": "cleaned_cicids2017_flows.csv",
+    "relative_path": "datasets/ml_ready/cicids2017/cleaned_cicids2017_flows.csv",
+    "rows": 2951,
+    "feature_columns": 28,
+    "class_distribution": {
+      "BENIGN": 1482,
+      "PortScan": 1469
+    },
+    "unique_non_port_burst_groups": 1902,
+    "sha256": "80d3a207cf814da6b1d1779e85794ef5fd097b263982118f53b6e4b07324bc75",
+    "size_bytes": 464712
+  }
+}

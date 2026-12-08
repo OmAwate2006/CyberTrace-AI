@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-11-12T11:43:00Z",
+  "stage": "6.5-Steps-2B-2C-2D",
+  "datasets": {
+    "lanl_cyber1": {
+      "name": "LANL Comprehensive Multi-Source Cyber-Security Events (cyber1)",
+      "published_by": "Los Alamos National Laboratory",
+      "reference": "Kent, A. D. (2015). Los Alamos National Laboratory Cyber Security Dataset.",
+      "doi": "http://dx.doi.org/10.17021/1179697",
+      "license": "CC0 (Public Domain)",
+      "original_url": "https://csr.lanl.gov/data/cyber1/",
+      "access_status": "ACCESS_RESTRICTED",
+      "access_condition": "Download requires submitting an email + usage description form at the LANL CSR website. The form is processed by JavaScript (fence.js) which calls /data-fence/token and returns a session token to unlock the actual download links. This cannot be completed autonomously.",
+      "required_user_steps": [
+        "Visit https://csr.lanl.gov/data/cyber1/ in a browser",
+        "Enter your email address and usage description",
+        "Click Submit to receive a download token",
+        "Download auth.txt.gz to datasets/raw/lanl/auth.txt.gz",
+        "Download redteam.txt.gz to datasets/raw/lanl/redteam.txt.gz",
+        "Run: python datasets/tools/prepare_lanl_dataset.py"
+      ],
+      "raw_files": {
+        "auth.txt.gz": {
+          "size_compressed": "7.2 GB",
+          "description": "Authentication events (Windows authentication, Active Directory). Headerless CSV: time,src_user@domain,dst_user@domain,src_comp,dst_comp,auth_type,logon_type,auth_orientation,status",
+          "local_path": "datasets/raw/lanl/auth.txt.gz",
+          "present": false
+        },
+        "redteam.txt.gz": {
+          "size_compressed": "4.8 KB",
+          "description": "Known red-team compromise events used as ground truth. Headerless CSV: time,user@domain,src_comp,dst_comp",
+          "local_path": "datasets/raw/lanl/redteam.txt.gz",
+          "present": false
+        }
+      },
+      "prepared_files": {
+        "lanl_authentication_prepared.csv": {
+          "local_path": "datasets/prepared/lanl/lanl_authentication_prepared.csv",
+          "status": "NOT_GENERATED",
+          "reason": "Requires raw files (ACCESS_RESTRICTED)"
+        }
+      }
+    },
+    "cicids2017": {
+      "name": "CICIDS2017 - Intrusion Detection Evaluation Dataset",
+      "published_by": "Canadian Institute for Cybersecurity (CIC), University of New Brunswick",
+      "reference": "Sharafaldin, I., Habibi Lashkari, A. and Ghorbani, A. (2018). Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization.",
+      "original_url": "https://www.unb.ca/cic/datasets/ids-2017.html",
+      "access_status": "ACQUIRED_VIA_MIRROR",
+      "access_condition_original": "The cicresearch.ca download portal requires a registration form (first_name, last_name, email, institution, job_title) before providing download links. Cannot be bypassed autonomously.",
+      "mirror_used": "HuggingFace community mirror: c01dsnap/CIC-IDS2017",
+      "mirror_note": "The HuggingFace mirror serves CICIDS2017 CSV files at HTTP 200 without any registration gate or CAPTCHA. The data is publicly released for research use under CIC's terms.",
+      "file_downloaded": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "file_description": "CICFlowMeter-generated network flow features from Friday (port scan attacks + benign traffic). 78 feature columns + Label column.",
+      "license": "Available for research use; see https://www.unb.ca/cic/datasets/ids-2017.html",
+      "raw_files": {
+        "Friday-PortScan-sample.csv": {
+          "local_path": "datasets/raw/cicids2017/Friday-PortScan-sample.csv",
+          "size_bytes": 838679,
+          "sha256": "7121d5923b5b4b13597bd383fc407c1c95f4767313483f68628b7cd7febd1068",
+          "rows": 3000,
+          "label_distribution": {
+            "BENIGN": 1500,
+            "PortScan": 1500
+          },
+          "source_rows_scanned": 89156,
+          "present": true
+        }
+      },
+      "prepared_files": {
+        "cicids2017_network_flows_prepared.csv": {
+          "local_path": "datasets/prepared/cicids2017/cicids2017_network_flows_prepared.csv",
+          "size_bytes": 460521,
+          "sha256": "89aa40c29b22c173ce7d9863ef59b0c66fa8c66efca9c81a5bdd945fba58ef0d",
+          "rows_written": 3000,
+          "rows_failed": 0,
+          "label_distribution": {
+            "BENIGN": 1500,
+            "PortScan": 1500
+          },
+          "columns_selected": 30,
+          "status": "READY",
+          "present": true
+        }
+      }
+    }
+  }
+}
+

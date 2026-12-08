@@ -1,0 +1,33 @@
+{
+  "tool": "prepare_lanl_dataset.py",
+  "stage": "6.5-Step2C",
+  "prepared_at": "2026-11-12T11:43:26.395553+00:00",
+  "status": "ACCESS_RESTRICTED",
+  "access_condition": "The LANL Cyber Security Dataset (cyber1) download requires the user to submit a form at https://csr.lanl.gov/data/cyber1/ with their email address and intended usage description. This form is processed by JavaScript (fence.js) that calls /data-fence/token and returns a session token to construct the actual download URL. This cannot be completed autonomously without user action.",
+  "required_user_steps": [
+    "1. Visit https://csr.lanl.gov/data/cyber1/ in a browser.",
+    "2. Enter your email address and usage description in the form.",
+    "3. Click Submit to receive a download token.",
+    "4. Download auth.txt.gz \u2192 datasets/raw/lanl/auth.txt.gz",
+    "5. Download redteam.txt.gz \u2192 datasets/raw/lanl/redteam.txt.gz",
+    "6. Re-run: python datasets/tools/prepare_lanl_dataset.py"
+  ],
+  "dataset_description": {
+    "name": "LANL Comprehensive Multi-Source Cyber-Security Events (cyber1)",
+    "published_by": "Los Alamos National Laboratory",
+    "reference": "Kent, A. D. (2015). Los Alamos National Laboratory Cyber Security Dataset.",
+    "doi": "http://dx.doi.org/10.17021/1179697",
+    "license": "CC0 (Public Domain)",
+    "files": {
+      "auth.txt.gz": "Authentication events (7.2 GB compressed). Headerless CSV: time,src_user@domain,dst_user@domain,src_comp,dst_comp,auth_type,logon_type,auth_orientation,status",
+      "redteam.txt.gz": "Known red-team compromise events (4.8 KB). Headerless CSV: time,user@domain,src_comp,dst_comp",
+      "proc.txt.gz": "Process start/stop events",
+      "flows.txt.gz": "Network flow events",
+      "dns.txt.gz": "DNS lookup events"
+    }
+  },
+  "missing_files": [
+    "C:\\Users\\OM AWATE\\Documents\\AI-Powered Cybersecurity Incident Investigation\\datasets\\raw\\lanl\\auth.txt.gz",
+    "C:\\Users\\OM AWATE\\Documents\\AI-Powered Cybersecurity Incident Investigation\\datasets\\raw\\lanl\\redteam.txt.gz"
+  ]
+}

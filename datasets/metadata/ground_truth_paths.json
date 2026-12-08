@@ -1,0 +1,166 @@
+{
+  "scenario_id": "APT-STYLE-SIM-01",
+  "scenario_title": "Multi-Stage Simulated Intrusion: Spearphish to Database Exfiltration",
+  "demonstration_scope": "Undergraduate BTech EDI Project Proof-of-Concept",
+  "nature": "Deterministic Synthetic Cybersecurity Simulation",
+  "target_assets_count": 8,
+  "attack_sequence": [
+    {
+      "hop": 1,
+      "phase": "Initial Access & Execution",
+      "source_entity": {
+        "id": "Attacker",
+        "ip": "198.51.100.45",
+        "type": "External Threat"
+      },
+      "intermediate_gateway": {
+        "id": "MAIL-GW-01",
+        "ip": "10.0.0.10",
+        "type": "Mail Server"
+      },
+      "destination_entity": {
+        "id": "PC-01",
+        "ip": "10.0.1.15",
+        "type": "Workstation (HR)"
+      },
+      "compromised_account": "jdoe",
+      "protocol": "SMTP / HTTPS Reverse Shell",
+      "timestamp_window": "2026-10-11T01:05:00Z - 2026-10-11T01:16:35Z",
+      "mitre_techniques": [
+        "T1566.001 (Spearphishing Attachment)",
+        "T1059.001 (PowerShell)"
+      ],
+      "traceable_event_ids": {
+        "siem": [
+          "SIEM-A-001",
+          "SIEM-A-007",
+          "SIEM-A-008"
+        ],
+        "edr": [
+          "EDR-A-001",
+          "EDR-A-002"
+        ],
+        "syslog": [
+          "SYSLOG-A-001",
+          "SYSLOG-A-002",
+          "SYSLOG-A-003"
+        ]
+      },
+      "transition_rationale": "Adversary sends lure attachment INVOICE_OCT2026.pdf.exe to jdoe. Execution spawns hidden PowerShell establishing outbound C2 socket to 198.51.100.45:443."
+    },
+    {
+      "hop": 2,
+      "phase": "Credential Dumping & Lateral Movement",
+      "source_entity": {
+        "id": "PC-01",
+        "ip": "10.0.1.15",
+        "type": "Workstation (HR)"
+      },
+      "destination_entity": {
+        "id": "PC-02",
+        "ip": "10.0.1.28",
+        "type": "Workstation (Finance)"
+      },
+      "compromised_account": "Administrator",
+      "protocol": "SMB (Port 445)",
+      "timestamp_window": "2026-10-11T01:29:10Z - 2026-10-11T01:39:15Z",
+      "mitre_techniques": [
+        "T1003.001 (LSASS Memory)",
+        "T1550.002 (Pass the Hash)"
+      ],
+      "traceable_event_ids": {
+        "siem": [
+          "SIEM-A-009",
+          "SIEM-A-010",
+          "SIEM-A-011"
+        ],
+        "edr": [
+          "EDR-A-003",
+          "EDR-A-004",
+          "EDR-A-005"
+        ],
+        "syslog": [
+          "SYSLOG-A-004"
+        ]
+      },
+      "transition_rationale": "Attacker extracts cached local administrator NTLM hash from lsass.exe on PC-01, reusing it across the subnet to authenticate to PC-02 via Logon Type 3 and install PSEXESVC."
+    },
+    {
+      "hop": 3,
+      "phase": "Privilege Escalation & Domain Dominance",
+      "source_entity": {
+        "id": "PC-02",
+        "ip": "10.0.1.28",
+        "type": "Workstation (Finance)"
+      },
+      "destination_entity": {
+        "id": "SERVER-01",
+        "ip": "10.0.2.5",
+        "type": "Domain Controller / Core Server"
+      },
+      "compromised_account": "svc_backup -> SYSTEM",
+      "protocol": "WinRM (Port 5985) / RPC",
+      "timestamp_window": "2026-10-11T02:05:12Z - 2026-10-11T02:18:04Z",
+      "mitre_techniques": [
+        "T1021.006 (Windows Remote Management)",
+        "T1003.006 (DCSync)"
+      ],
+      "traceable_event_ids": {
+        "siem": [
+          "SIEM-A-012",
+          "SIEM-A-013"
+        ],
+        "edr": [
+          "EDR-A-006",
+          "EDR-A-007"
+        ],
+        "syslog": [
+          "SYSLOG-A-005",
+          "SYSLOG-A-006"
+        ]
+      },
+      "transition_rationale": "Attacker leverages svc_backup privileges on PC-02 to open remote WinRM session on Domain Controller SERVER-01, then invokes DCSync replication rights to harvest enterprise domain credentials."
+    },
+    {
+      "hop": 4,
+      "phase": "Crown Jewel Access & Data Exfiltration",
+      "source_entity": {
+        "id": "SERVER-01",
+        "ip": "10.0.2.5",
+        "type": "Domain Controller / Core Server"
+      },
+      "intermediate_target": {
+        "id": "DATABASE",
+        "ip": "10.0.3.100",
+        "type": "Database Cluster"
+      },
+      "destination_entity": {
+        "id": "Attacker",
+        "ip": "198.51.100.45",
+        "type": "External Threat"
+      },
+      "compromised_account": "db_owner / postgres",
+      "protocol": "TDS (Port 1433) -> TLS (Port 443)",
+      "timestamp_window": "2026-10-11T02:22:30Z - 2026-10-11T02:33:45Z",
+      "mitre_techniques": [
+        "T1005 (Data from Local System)",
+        "T1048.003 (Exfiltration Over Alternative Protocol)"
+      ],
+      "traceable_event_ids": {
+        "siem": [
+          "SIEM-A-014",
+          "SIEM-A-015"
+        ],
+        "edr": [
+          "EDR-A-008",
+          "EDR-A-009"
+        ],
+        "syslog": [
+          "SYSLOG-A-007",
+          "SYSLOG-A-008"
+        ]
+      },
+      "transition_rationale": "With domain credentials, attacker logs into DATABASE-PROD, dumps customer_pii table, compresses archive into backup.cab, and triggers high-bandwidth 4.8GB outbound burst to external dropzone 198.51.100.45."
+    }
+  ]
+}
