@@ -23,6 +23,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.models.entity import Entity
 from app.models.investigation import Investigation
 from app.models.raw_log import RawLog
@@ -71,16 +72,8 @@ DOCUMENTATION_TEST_NETS = [
     ipaddress.ip_network("2001:db8::/32"),    # IPv6 Documentation
 ]
 
-# Authoritative Known Enterprise Asset-to-IP Mapping (matching synthetic dataset generator & mockData.js)
-KNOWN_ASSET_IPS: Dict[str, str] = {
-    "10.0.1.15": "PC-01",
-    "10.0.1.28": "PC-02",
-    "10.0.2.5": "SERVER-01",
-    "10.0.3.100": "DATABASE",
-    "10.0.0.10": "MAIL-GW-01",
-    "192.168.1.1": "EDGE-FW-01",
-    "10.0.1.99": "JUMPBOX-DEV",
-}
+# Known enterprise asset-to-IP mapping, loaded from backend/asset_inventory.json (empty if absent)
+KNOWN_ASSET_IPS: Dict[str, str] = settings.KNOWN_ASSET_IPS
 
 
 @dataclass
@@ -218,7 +211,7 @@ class EntityExtractionService:
             "SERVER", "SRV", "DC-", "-DC", "MAIL-GW", "MAIL_GW", "EDGE-FW", "EDGE_FW",
             "FIREWALL", "FW-", "-FW", "FW_", "JUMPBOX", "ROUTER", "GATEWAY"
         ]):
-            is_core_dc = any(dc_kw in upper_val for dc_kw in ["SERVER-01", "DC-", "-DC", "DC0", "SRV-DC"])
+            is_core_dc = any(dc_kw in upper_val for dc_kw in ["DC-", "-DC", "DC0", "SRV-DC"])
             criticality = "CRITICAL" if is_core_dc else "HIGH"
             return upper_val, "SERVER", criticality
 

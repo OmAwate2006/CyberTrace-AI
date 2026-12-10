@@ -9,19 +9,18 @@ from sqlalchemy import (
     BigInteger,
     Boolean,
     CheckConstraint,
-    DateTime,
+    false,
     ForeignKey,
     ForeignKeyConstraint,
-    Identity,
+    func,
     Index,
     Integer,
+    JSON,
     String,
     UniqueConstraint,
-    func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from app.core.database import Base
+from app.core.database import Base, UTCDateTime
 
 if TYPE_CHECKING:
     from app.models.investigation import Investigation
@@ -39,7 +38,7 @@ class Event(Base):
 
     # Primary Key
     id: Mapped[int] = mapped_column(
-        BigInteger, Identity(always=False), primary_key=True
+        Integer, primary_key=True
     )
 
     # Scoped Investigation
@@ -54,7 +53,7 @@ class Event(Base):
 
     # Telemetry Attributes
     event_timestamp: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False
+        UTCDateTime, nullable=False
     )
     event_type: Mapped[str] = mapped_column(String(100), nullable=False)
     protocol: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
@@ -71,37 +70,37 @@ class Event(Base):
         String(20), nullable=False, server_default="INFO"
     )
     is_suspicious: Mapped[bool] = mapped_column(
-        Boolean, nullable=False, server_default="false"
+        Boolean, nullable=False, server_default=false()
     )
     mitre_technique_id: Mapped[Optional[str]] = mapped_column(
         String(50), nullable=True
     )
     normalized_details: Mapped[dict] = mapped_column(
-        JSONB, nullable=False, server_default="{}"
+        JSON, nullable=False, server_default="{}"
     )
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
+        UTCDateTime, nullable=False, server_default=func.now()
     )
 
     # Table Constraints & Composite FKs with Column-Specific SET NULL
     __table_args__ = (
         UniqueConstraint("id", "investigation_id", name="uq_events_id_inv"),
         ForeignKeyConstraint(
-            ["raw_log_id", "investigation_id"],
-            ["raw_logs.id", "raw_logs.investigation_id"],
-            ondelete="SET NULL (raw_log_id)",
+            ["raw_log_id"],
+            ["raw_logs.id"],
+            ondelete="SET NULL",
             name="fk_events_raw_log_inv",
         ),
         ForeignKeyConstraint(
-            ["source_entity_id", "investigation_id"],
-            ["entities.id", "entities.investigation_id"],
-            ondelete="SET NULL (source_entity_id)",
+            ["source_entity_id"],
+            ["entities.id"],
+            ondelete="SET NULL",
             name="fk_events_source_entity_inv",
         ),
         ForeignKeyConstraint(
-            ["target_entity_id", "investigation_id"],
-            ["entities.id", "entities.investigation_id"],
-            ondelete="SET NULL (target_entity_id)",
+            ["target_entity_id"],
+            ["entities.id"],
+            ondelete="SET NULL",
             name="fk_events_target_entity_inv",
         ),
         CheckConstraint(
@@ -122,7 +121,7 @@ class Event(Base):
         Index(
             "idx_events_suspicious",
             "investigation_id",
-            postgresql_where=(is_suspicious.is_(True)),
+            sqlite_where=(is_suspicious.is_(True)),
         ),
     )
 

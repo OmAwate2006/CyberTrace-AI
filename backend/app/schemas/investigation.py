@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field, ConfigDict
 
 
 class InvestigationBase(BaseModel):
+    organization: Optional[str] = Field(None, max_length=150, description="Organization that reported the alert")
     title: str = Field(..., min_length=3, max_length=255, description="Investigation case title")
     description: Optional[str] = Field(None, description="Detailed case description or incident notes")
     severity: str = Field("MEDIUM", description="Severity level: CRITICAL, HIGH, MEDIUM, LOW")

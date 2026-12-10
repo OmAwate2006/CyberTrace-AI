@@ -10,17 +10,17 @@ from sqlalchemy import (
     BigInteger,
     Boolean,
     CheckConstraint,
-    DateTime,
+    false,
     ForeignKey,
-    Identity,
+    func,
+    Integer,
+    JSON,
     Numeric,
     String,
     UniqueConstraint,
-    func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from app.core.database import Base
+from app.core.database import Base, UTCDateTime
 
 if TYPE_CHECKING:
     from app.models.investigation import Investigation
@@ -37,7 +37,7 @@ class Entity(Base):
 
     # Primary Key
     id: Mapped[int] = mapped_column(
-        BigInteger, Identity(always=False), primary_key=True
+        Integer, primary_key=True
     )
 
     # Scoped Investigation
@@ -56,16 +56,16 @@ class Entity(Base):
         Numeric(5, 2), nullable=True
     )
     is_compromised: Mapped[bool] = mapped_column(
-        Boolean, nullable=False, server_default="false"
+        Boolean, nullable=False, server_default=false()
     )
     is_quarantined: Mapped[bool] = mapped_column(
-        Boolean, nullable=False, server_default="false"
+        Boolean, nullable=False, server_default=false()
     )
     metadata_json: Mapped[dict] = mapped_column(
-        JSONB, nullable=False, server_default="{}"
+        JSON, nullable=False, server_default="{}"
     )
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
+        UTCDateTime, nullable=False, server_default=func.now()
     )
 
     # Table Constraints & Composite Uniques

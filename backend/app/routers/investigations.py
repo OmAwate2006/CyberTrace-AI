@@ -34,6 +34,7 @@ def create_investigation(payload: InvestigationCreate, db: Session = Depends(get
 
     investigation = Investigation(
         id=payload.id,
+        organization=payload.organization,
         title=payload.title,
         description=payload.description,
         severity=payload.severity.upper(),

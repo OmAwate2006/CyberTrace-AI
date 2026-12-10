@@ -8,14 +8,13 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, List, Optional
 from sqlalchemy import (
     CheckConstraint,
-    DateTime,
+    func,
     Numeric,
     String,
     Text,
-    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from app.core.database import Base
+from app.core.database import Base, UTCDateTime
 
 if TYPE_CHECKING:
     from app.models.uploaded_file import UploadedFile
@@ -37,6 +36,7 @@ class Investigation(Base):
     id: Mapped[str] = mapped_column(String(50), primary_key=True)
 
     # Incident Metadata
+    organization: Mapped[Optional[str]] = mapped_column(String(150), nullable=True)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     severity: Mapped[str] = mapped_column(
@@ -52,10 +52,10 @@ class Investigation(Base):
 
     # Timestamps
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
+        UTCDateTime, nullable=False, server_default=func.now()
     )
     updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
+        UTCDateTime,
         nullable=False,
         server_default=func.now(),
         onupdate=func.now(),

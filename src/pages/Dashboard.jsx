@@ -1,308 +1,110 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  ShieldAlert,
-  Activity,
-  AlertTriangle,
-  Server,
-  GitCommit,
-  CheckCircle2,
-  Clock,
-  ArrowRight,
-  ExternalLink,
-  Zap,
-  TrendingUp,
-  Cpu
-} from 'lucide-react';
-import StatCard from '../components/StatCard';
+import { UploadCloud, ShieldAlert, FileText, Radar, ArrowRight } from 'lucide-react';
 import StatusBadge from '../components/StatusBadge';
 import apiService from '../services/apiService';
-import { PRIMARY_INCIDENT } from '../data/mockData';
+import usePolling from '../hooks/usePolling';
+import { ErrorState, LiveIndicator, LoadingState } from '../components/LiveState';
+import RouteChips from '../components/RouteChips';
+import { useCases } from '../context/CaseContext';
+import { formatTimestamp } from '../utils/format';
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const [stats, setStats] = useState(null);
-  const [investigations, setInvestigations] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { setSelectedId } = useCases();
+  const { data, error, loading, lastUpdated, refresh } = usePolling(async () => {
+    const [cases, stats] = await Promise.all([apiService.getCases(), apiService.getCaseStats()]);
+    return { cases, stats };
+  });
 
-  useEffect(() => {
-    async function loadData() {
-      try {
-        const [statsData, invData] = await Promise.all([
-          apiService.getDashboardStats(),
-          apiService.getInvestigations()
-        ]);
-        setStats(statsData);
-        setInvestigations(invData);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadData();
-  }, []);
+  if (loading && !data) return <LoadingState label="Connecting to CyberTrace AI…" />;
+  if (error && !data) return <ErrorState message={error} onRetry={refresh} />;
 
-  if (loading) {
-    return (
-      <div className="d-flex align-items-center justify-content-center" style={{ minHeight: '60vh' }}>
-        <div className="text-center font-mono text-cyan">
-          <div className="spinner-border text-cyan mb-3" role="status"></div>
-          <div>INITIALIZING CYBERTRACE AI TELEMETRY...</div>
-        </div>
-      </div>
-    );
-  }
+  const { cases, stats } = data;
 
   return (
     <div className="d-flex flex-column gap-4">
-      {/* Top Banner Alert / Primary Incident Spotlight */}
-      <div className="cyber-card cyber-card-danger p-4 position-relative overflow-hidden">
-        <div className="row align-items-center g-3">
-          <div className="col-lg-8">
-            <div className="d-flex align-items-center gap-2 mb-2">
-              <span className="pulse-dot pulse-dot-red"></span>
-              <span className="cyber-badge cyber-badge-critical">PRIMARY INCIDENT DETECTED</span>
-              <span className="font-mono text-muted-cyber" style={{ fontSize: '0.8rem' }}>
-                ID: {PRIMARY_INCIDENT.id}
-              </span>
-            </div>
-            <h2 className="h4 text-light fw-bold mb-2">
-              {PRIMARY_INCIDENT.title}
-            </h2>
-            <p className="text-muted-cyber mb-3" style={{ fontSize: '0.88rem' }}>
-              Multi-hop intrusion path reconstructed: Spearphishing initial access to internal pivot, domain elevation, and exfiltration.
-            </p>
-            {/* Visual Mini Path */}
-            <div className="p-2 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-25 mb-3 font-mono" style={{ fontSize: '0.8rem' }}>
-              <span className="text-crimson fw-bold">Attacker (198.51.100.45)</span>
-              <span className="text-cyan mx-2">→</span>
-              <span className="text-light">PC-01</span>
-              <span className="text-cyan mx-2">→</span>
-              <span className="text-light">PC-02</span>
-              <span className="text-cyan mx-2">→</span>
-              <span className="text-amber">SERVER-01</span>
-              <span className="text-cyan mx-2">→</span>
-              <span className="text-crimson fw-bold">DATABASE</span>
-            </div>
-            <div className="d-flex flex-wrap gap-2">
-              <button
-                onClick={() => navigate('/attack-graph')}
-                className="btn-cyber-primary"
-              >
-                <GitCommit size={15} />
-                <span>Inspect Attack Graph</span>
-              </button>
-              <button
-                onClick={() => navigate('/attack-path')}
-                className="btn-cyber-outline"
-              >
-                <span>Ordered Path Steps</span>
-                <ArrowRight size={14} />
-              </button>
-              <button
-                onClick={() => navigate('/evidence')}
-                className="btn-cyber-outline"
-              >
-                <span>AI Reasoner Evidence</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="col-lg-4 text-lg-end">
-            <div className="p-3 rounded bg-dark border border-secondary border-opacity-25 d-inline-block text-start w-100">
-              <div className="text-muted-cyber font-mono mb-1" style={{ fontSize: '0.72rem' }}>
-                AI MODEL CONFIDENCE
-              </div>
-              <div className="d-flex align-items-baseline gap-2 mb-2">
-                <span className="h2 text-cyan fw-bold font-mono mb-0">96.8%</span>
-                <span className="cyber-badge cyber-badge-success">HIGH ACCURACY</span>
-              </div>
-              <div className="progress mb-2" style={{ height: '6px', background: '#131e36' }}>
-                <div
-                  className="progress-bar"
-                  role="progressbar"
-                  style={{ width: '96.8%', background: 'var(--cyber-cyan)' }}
-                ></div>
-              </div>
-              <div className="text-muted-cyber font-mono" style={{ fontSize: '0.72rem' }}>
-                Reconstruction Time: 1h 27m across 24 correlated events
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* Call to action */}
+      <div className="cyber-card p-4 p-md-5 text-center">
+        <ShieldAlert size={36} className="text-crimson mb-3" />
+        <h2 className="h4 text-light fw-bold mb-2">Received a security alert?</h2>
+        <p className="text-muted-cyber mx-auto mb-4" style={{ maxWidth: 620, fontSize: '0.92rem' }}>
+          Upload your network and security log files. CyberTrace AI reconstructs how the attacker got in,
+          which machines they moved through, and tells you exactly how to respond.
+        </p>
+        <button className="btn-cyber-primary mx-auto px-4 py-2" style={{ fontSize: '0.95rem' }} onClick={() => navigate('/upload')}>
+          <UploadCloud size={18} />
+          <span>Upload logs &amp; investigate</span>
+        </button>
       </div>
 
-      {/* Metric Cards Grid */}
+      {/* Totals */}
       <div className="row g-3">
-        <div className="col-sm-6 col-xl-3">
-          <StatCard
-            title="Total Logs Processed"
-            value={stats.totalAlertsProcessed.toLocaleString()}
-            subtitle="Demonstration SIEM telemetry"
-            icon={Activity}
-            color="cyan"
-            badge="Live Feed"
-          />
-        </div>
-        <div className="col-sm-6 col-xl-3">
-          <StatCard
-            title="Active Investigations"
-            value={stats.activeInvestigations}
-            subtitle="3 Critical / 2 High severity"
-            icon={ShieldAlert}
-            color="crimson"
-            badge="Triage Req."
-          />
-        </div>
-        <div className="col-sm-6 col-xl-3">
-          <StatCard
-            title="Compromised Assets"
-            value={stats.compromisedAssets}
-            subtitle="PC-01, PC-02, SERVER-01, DB"
-            icon={Server}
-            color="amber"
-            badge="4 In Path"
-          />
-        </div>
-        <div className="col-sm-6 col-xl-3">
-          <StatCard
-            title="Mean Time to Detect (MTTD)"
-            value={stats.meanTimeToDetect}
-            subtitle="Automated graph clustering"
-            icon={TrendingUp}
-            color="green"
-            badge="-68% vs Manual"
-          />
-        </div>
+        {[
+          ['Cases', stats.cases, FileText],
+          ['Open cases', stats.openCases, ShieldAlert],
+          ['Log lines analysed', stats.logsAnalyzed.toLocaleString(), Radar],
+          ['Suspicious events found', stats.suspiciousEvents.toLocaleString(), ShieldAlert],
+        ].map(([label, value, Icon]) => (
+          <div className="col-6 col-lg-3" key={label}>
+            <div className="cyber-card p-3 h-100">
+              <div className="d-flex justify-content-between text-muted-cyber" style={{ fontSize: '0.75rem' }}>
+                <span className="text-uppercase fw-semibold">{label}</span>
+                <Icon size={16} className="text-cyan" />
+              </div>
+              <div className="h3 text-light fw-bold font-mono mb-0 mt-2">{value}</div>
+            </div>
+          </div>
+        ))}
       </div>
 
-      {/* Investigations Table & Live Feed */}
-      <div className="row g-4">
-        {/* Recent Investigations List */}
-        <div className="col-lg-8">
-          <div className="cyber-card">
-            <div className="cyber-card-header">
-              <div className="d-flex align-items-center gap-2">
-                <ShieldAlert size={18} className="text-cyan" />
-                <h3 className="h6 mb-0 text-light fw-bold">Recent Incident Investigations</h3>
-              </div>
+      {/* Cases */}
+      <div className="cyber-card">
+        <div className="cyber-card-header">
+          <h3 className="h6 mb-0 text-light fw-bold">Investigated incidents</h3>
+          <LiveIndicator lastUpdated={lastUpdated} error={error} />
+        </div>
+        {cases.length === 0 ? (
+          <div className="p-5 text-center text-muted-cyber" style={{ fontSize: '0.88rem' }}>
+            No incidents yet. Upload logs to create the first case.
+          </div>
+        ) : (
+          <div className="d-flex flex-column">
+            {cases.map((c) => (
               <button
-                onClick={() => navigate('/investigations')}
-                className="btn btn-sm btn-link text-cyan text-decoration-none p-0 font-mono"
-                style={{ fontSize: '0.8rem' }}
+                key={c.id}
+                onClick={() => {
+                  setSelectedId(c.id);
+                  navigate('/attack-path');
+                }}
+                className="text-start p-3 border-0 border-bottom border-secondary border-opacity-25 bg-transparent w-100"
               >
-                View All ({investigations.length}) →
+                <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                  <div className="d-flex align-items-center gap-2">
+                    <span className="text-light fw-bold">{c.organization || 'Unknown organization'}</span>
+                    <span className="text-muted-cyber">·</span>
+                    <span className="text-light">{c.title}</span>
+                  </div>
+                  <div className="d-flex align-items-center gap-2">
+                    <StatusBadge text={c.severity} />
+                    <StatusBadge text={c.status} />
+                    <ArrowRight size={16} className="text-cyan" />
+                  </div>
+                </div>
+                <div className="font-mono text-muted-cyber mb-2" style={{ fontSize: '0.72rem' }}>
+                  {c.id} · reported {formatTimestamp(c.createdAt)} · {c.logsAnalyzed.toLocaleString()} log lines ·{' '}
+                  {c.attackSteps} attack steps · {c.machinesCompromised} machines involved
+                  {c.dataExfiltrated && <span className="text-crimson"> · data stolen</span>}
+                </div>
+                {c.route.length > 0 ? (
+                  <RouteChips route={c.route} small />
+                ) : (
+                  <div className="text-muted-cyber" style={{ fontSize: '0.8rem' }}>No attack activity detected in the uploaded logs.</div>
+                )}
               </button>
-            </div>
-            <div className="cyber-table-container">
-              <table className="cyber-table">
-                <thead>
-                  <tr>
-                    <th>Incident ID</th>
-                    <th>Title & Vector</th>
-                    <th>Severity</th>
-                    <th>Target Asset</th>
-                    <th>Confidence</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {investigations.slice(0, 4).map((inc) => (
-                    <tr key={inc.id}>
-                      <td className="font-mono text-cyan fw-bold">{inc.id}</td>
-                      <td>
-                        <div className="text-light fw-semibold" style={{ fontSize: '0.85rem' }}>
-                          {inc.title}
-                        </div>
-                        <div className="text-muted-cyber font-mono" style={{ fontSize: '0.72rem' }}>
-                          Source: {inc.sourceIp}
-                        </div>
-                      </td>
-                      <td>
-                        <StatusBadge text={inc.severity} />
-                      </td>
-                      <td className="font-mono text-muted-cyber" style={{ fontSize: '0.8rem' }}>
-                        {inc.targetAsset}
-                      </td>
-                      <td>
-                        <span className="font-mono text-light fw-bold">{inc.confidence}%</span>
-                      </td>
-                      <td>
-                        <button
-                          onClick={() => navigate(`/investigations/${inc.id}`)}
-                          className="btn-cyber-outline py-1 px-2"
-                          style={{ fontSize: '0.75rem' }}
-                        >
-                          Details
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            ))}
           </div>
-        </div>
-
-        {/* Live Attack Feed & Engine Stats */}
-        <div className="col-lg-4">
-          <div className="cyber-card h-100 d-flex flex-column">
-            <div className="cyber-card-header">
-              <div className="d-flex align-items-center gap-2">
-                <Cpu size={18} className="text-cyan" />
-                <h3 className="h6 mb-0 text-light fw-bold">AI Correlation Engine</h3>
-              </div>
-              <span className="pulse-dot pulse-dot-green"></span>
-            </div>
-            <div className="cyber-card-body d-flex flex-column gap-3 flex-grow-1">
-              <div className="p-3 rounded bg-dark border border-secondary border-opacity-25">
-                <div className="text-muted-cyber font-mono" style={{ fontSize: '0.72rem' }}>
-                  CORRELATION ALGORITHM
-                </div>
-                <div className="text-light fw-semibold mt-1" style={{ fontSize: '0.85rem' }}>
-                  Spatiotemporal Graph Random Walk + GNN
-                </div>
-                <div className="text-muted-cyber mt-1" style={{ fontSize: '0.78rem' }}>
-                  Correlating Sysmon process trees, Zeek netflow logs, and Windows Auth events into multi-hop paths.
-                </div>
-              </div>
-
-              <div className="p-3 rounded bg-dark border border-secondary border-opacity-25">
-                <div className="d-flex justify-content-between mb-1">
-                  <span className="text-muted-cyber" style={{ fontSize: '0.78rem' }}>Graph Density</span>
-                  <span className="font-mono text-cyan" style={{ fontSize: '0.78rem' }}>7 Nodes / 7 Edges</span>
-                </div>
-                <div className="d-flex justify-content-between mb-1">
-                  <span className="text-muted-cyber" style={{ fontSize: '0.78rem' }}>False Positive Filtering</span>
-                  <span className="font-mono text-green" style={{ fontSize: '0.78rem' }}>99.1% Suppressed</span>
-                </div>
-                <div className="d-flex justify-content-between">
-                  <span className="text-muted-cyber" style={{ fontSize: '0.78rem' }}>MITRE ATT&CK Alignment</span>
-                  <span className="font-mono text-amber" style={{ fontSize: '0.78rem' }}>5 Techniques</span>
-                </div>
-              </div>
-
-              <div className="mt-auto pt-2">
-                <div className="text-muted-cyber text-uppercase font-mono mb-2" style={{ fontSize: '0.7rem' }}>
-                  Quick Operations
-                </div>
-                <div className="d-grid gap-2">
-                  <button
-                    onClick={() => navigate('/upload')}
-                    className="btn-cyber-outline justify-content-center"
-                  >
-                    <span>Upload & Ingest New CSV Log</span>
-                  </button>
-                  <button
-                    onClick={() => navigate('/reports')}
-                    className="btn-cyber-outline justify-content-center"
-                  >
-                    <span>Generate Triage Report</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );

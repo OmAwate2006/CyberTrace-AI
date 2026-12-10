@@ -9,19 +9,17 @@ from typing import TYPE_CHECKING, List, Optional
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
-    DateTime,
     ForeignKey,
     ForeignKeyConstraint,
-    Identity,
+    func,
     Integer,
     Numeric,
     String,
     Text,
     UniqueConstraint,
-    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from app.core.database import Base
+from app.core.database import Base, UTCDateTime
 
 if TYPE_CHECKING:
     from app.models.investigation import Investigation
@@ -37,7 +35,7 @@ class AttackPath(Base):
 
     # Primary Key
     id: Mapped[int] = mapped_column(
-        BigInteger, Identity(always=False), primary_key=True
+        Integer, primary_key=True
     )
 
     # Scoped Investigation
@@ -61,7 +59,7 @@ class AttackPath(Base):
     )
     summary: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
+        UTCDateTime, nullable=False, server_default=func.now()
     )
 
     # Table Constraints & Composite FKs with Deferred Protection

@@ -4,8 +4,6 @@ pandas
 networkx
 python-multipart
 sqlalchemy
-psycopg[binary]
 python-dotenv
-alembic
-scikit-learn
+scikit-learn==1.9.1  # must match the version the saved models in app/ml/artifacts were trained with
 joblib

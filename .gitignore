@@ -47,6 +47,8 @@ temp/
 *.sqlite
 *.sqlite3
 *.db
+*.db-shm
+*.db-wal
 
 # Uploaded files and local storage
 uploads/

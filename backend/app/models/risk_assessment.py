@@ -9,18 +9,17 @@ from typing import TYPE_CHECKING, Optional
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
-    DateTime,
     ForeignKey,
     ForeignKeyConstraint,
-    Identity,
+    func,
     Index,
+    Integer,
     Numeric,
     String,
     Text,
-    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from app.core.database import Base
+from app.core.database import Base, UTCDateTime
 
 if TYPE_CHECKING:
     from app.models.investigation import Investigation
@@ -35,7 +34,7 @@ class RiskAssessment(Base):
 
     # Primary Key
     id: Mapped[int] = mapped_column(
-        BigInteger, Identity(always=False), primary_key=True
+        Integer, primary_key=True
     )
 
     # Scoped Investigation
@@ -62,7 +61,7 @@ class RiskAssessment(Base):
     explanation: Mapped[str] = mapped_column(Text, nullable=False)
     mitigation_steps: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     assessed_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
+        UTCDateTime, nullable=False, server_default=func.now()
     )
 
     # Table Constraints & Composite FKs

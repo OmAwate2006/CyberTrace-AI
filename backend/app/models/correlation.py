@@ -9,18 +9,16 @@ from typing import TYPE_CHECKING, List, Optional
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
-    DateTime,
     ForeignKey,
-    Identity,
+    func,
     Integer,
     Numeric,
     String,
     Text,
     UniqueConstraint,
-    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from app.core.database import Base
+from app.core.database import Base, UTCDateTime
 
 if TYPE_CHECKING:
     from app.models.investigation import Investigation
@@ -34,7 +32,7 @@ class Correlation(Base):
 
     # Primary Key
     id: Mapped[int] = mapped_column(
-        BigInteger, Identity(always=False), primary_key=True
+        Integer, primary_key=True
     )
 
     # Scoped Investigation
@@ -51,7 +49,7 @@ class Correlation(Base):
     )
     time_window_seconds: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
+        UTCDateTime, nullable=False, server_default=func.now()
     )
 
     # Table Constraints & Composite Uniques

@@ -9,18 +9,17 @@ from typing import TYPE_CHECKING, Optional
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
-    DateTime,
     ForeignKey,
     ForeignKeyConstraint,
-    Identity,
+    func,
+    Integer,
     Numeric,
     String,
     Text,
     UniqueConstraint,
-    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from app.core.database import Base
+from app.core.database import Base, UTCDateTime
 
 if TYPE_CHECKING:
     from app.models.investigation import Investigation
@@ -36,7 +35,7 @@ class Evidence(Base):
 
     # Primary Key
     id: Mapped[int] = mapped_column(
-        BigInteger, Identity(always=False), primary_key=True
+        Integer, primary_key=True
     )
 
     # Scoped Investigation
@@ -64,7 +63,7 @@ class Evidence(Base):
     )
     mitre_technique: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False, server_default=func.now()
+        UTCDateTime, nullable=False, server_default=func.now()
     )
 
     # Table Constraints & Composite FKs with Column-Specific SET NULL
@@ -73,21 +72,21 @@ class Evidence(Base):
             "investigation_id", "evidence_code", name="uq_evidence_code_inv"
         ),
         ForeignKeyConstraint(
-            ["event_id", "investigation_id"],
-            ["events.id", "events.investigation_id"],
-            ondelete="SET NULL (event_id)",
+            ["event_id"],
+            ["events.id"],
+            ondelete="SET NULL",
             name="fk_evidence_event_inv",
         ),
         ForeignKeyConstraint(
-            ["raw_log_id", "investigation_id"],
-            ["raw_logs.id", "raw_logs.investigation_id"],
-            ondelete="SET NULL (raw_log_id)",
+            ["raw_log_id"],
+            ["raw_logs.id"],
+            ondelete="SET NULL",
             name="fk_evidence_raw_log_inv",
         ),
         ForeignKeyConstraint(
-            ["attack_path_step_id", "investigation_id"],
-            ["attack_path_steps.id", "attack_path_steps.investigation_id"],
-            ondelete="SET NULL (attack_path_step_id)",
+            ["attack_path_step_id"],
+            ["attack_path_steps.id"],
+            ondelete="SET NULL",
             name="fk_evidence_path_step_inv",
         ),
         CheckConstraint(

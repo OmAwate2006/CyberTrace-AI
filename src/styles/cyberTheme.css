@@ -424,3 +424,15 @@ body.cyber-body {
     color: #111827 !important;
   }
 }
+
+/* Spinner icon */
+.spin { animation: cyber-spin 1s linear infinite; }
+@keyframes cyber-spin { to { transform: rotate(360deg); } }
+
+/* Printed incident report: light background, no app chrome */
+@media print {
+  .sidebar-container, .d-print-none { display: none !important; }
+  body, .app-shell, .main-wrapper, .page-content { background: #fff !important; }
+  .cyber-card { break-inside: avoid; border: 1px solid #999 !important; background: #fff !important; box-shadow: none !important; }
+  .text-light, .text-muted-cyber, .cyber-table td, .cyber-table th { color: #000 !important; }
+}

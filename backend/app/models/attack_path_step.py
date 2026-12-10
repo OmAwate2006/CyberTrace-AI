@@ -9,14 +9,13 @@ from sqlalchemy import (
     BigInteger,
     CheckConstraint,
     ForeignKeyConstraint,
-    Identity,
     Integer,
+    JSON,
     Numeric,
     String,
     Text,
     UniqueConstraint,
 )
-from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.database import Base
 
@@ -34,7 +33,7 @@ class AttackPathStep(Base):
 
     # Primary Key
     id: Mapped[int] = mapped_column(
-        BigInteger, Identity(always=False), primary_key=True
+        Integer, primary_key=True
     )
 
     # Scoped Path and Investigation
@@ -49,7 +48,7 @@ class AttackPathStep(Base):
     # Supporting Telemetry
     event_id: Mapped[Optional[int]] = mapped_column(BigInteger, nullable=True)
     supporting_event_ids: Mapped[list] = mapped_column(
-        JSONB, nullable=False, server_default="[]"
+        JSON, nullable=False, server_default="[]"
     )
 
     # Step Forensic Detail
@@ -93,9 +92,9 @@ class AttackPathStep(Base):
             name="fk_path_steps_target_entity_inv",
         ),
         ForeignKeyConstraint(
-            ["event_id", "investigation_id"],
-            ["events.id", "events.investigation_id"],
-            ondelete="SET NULL (event_id)",
+            ["event_id"],
+            ["events.id"],
+            ondelete="SET NULL",
             name="fk_path_steps_event_inv",
         ),
         CheckConstraint(
@@ -110,10 +109,6 @@ class AttackPathStep(Base):
         CheckConstraint(
             "causal_confidence IS NULL OR (causal_confidence >= 0.00 AND causal_confidence <= 100.00)",
             name="chk_path_steps_confidence",
-        ),
-        CheckConstraint(
-            "jsonb_typeof(supporting_event_ids) = 'array'",
-            name="chk_path_steps_jsonb_array",
         ),
     )
 

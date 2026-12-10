@@ -21,6 +21,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.models.entity import Entity
 from app.models.event import Event
 from app.models.investigation import Investigation
@@ -45,16 +46,8 @@ KV_ACTION = re.compile(r"\b(?:ACTION|action)=([A-Za-z0-9_]+)\b", re.IGNORECASE)
 KV_USER = re.compile(r"\b(?:user|User|login_name)=<?([A-Za-z0-9_\-\\\.@]+)>?", re.IGNORECASE)
 KV_EVT = re.compile(r"\bEVT=([A-Za-z0-9_\-]+)\b")
 
-# Authoritative Known Enterprise Asset-to-IP Mapping
-KNOWN_ASSET_IPS: Dict[str, str] = {
-    "10.0.1.15": "PC-01",
-    "10.0.1.28": "PC-02",
-    "10.0.2.5": "SERVER-01",
-    "10.0.3.100": "DATABASE",
-    "10.0.0.10": "MAIL-GW-01",
-    "192.168.1.1": "EDGE-FW-01",
-    "10.0.1.99": "JUMPBOX-DEV",
-}
+# Known enterprise asset-to-IP mapping, loaded from backend/asset_inventory.json (empty if absent)
+KNOWN_ASSET_IPS: Dict[str, str] = settings.KNOWN_ASSET_IPS
 
 
 def parse_iso_datetime(value: Any) -> datetime:
@@ -440,7 +433,7 @@ class EventDetectionService:
                 "is_suspicious": True,
                 "mitre_technique_id": "T1566.001",
                 "source_asset_hint": source_ip,
-                "target_asset_hint": asset_id or "MAIL-GW-01",
+                "target_asset_hint": asset_id or dest_ip,
                 "normalized_details": {
                     "rule_id": "RULE_PHISHING_ATTACHMENT",
                     "description": "Inbound email containing deceptive executable attachment.",
@@ -467,7 +460,7 @@ class EventDetectionService:
                 "is_suspicious": True,
                 "mitre_technique_id": "T1110.003",
                 "source_asset_hint": source_ip,
-                "target_asset_hint": asset_id or "PC-01",
+                "target_asset_hint": asset_id or dest_ip,
                 "normalized_details": {
                     "rule_id": "RULE_FAILED_LOGON_SPRAY",
                     "description": "Failed authentication attempt matching brute-force or password spray pattern.",
@@ -491,8 +484,8 @@ class EventDetectionService:
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1059.001",
-                "source_asset_hint": asset_id or "PC-01",
-                "target_asset_hint": dest_ip or "198.51.100.45",
+                "source_asset_hint": asset_id or source_ip,
+                "target_asset_hint": dest_ip,
                 "normalized_details": {
                     "rule_id": "RULE_SUSPICIOUS_POWERSHELL",
                     "description": "PowerShell spawned with hidden window and base64 encoded parameters.",
@@ -502,7 +495,7 @@ class EventDetectionService:
 
         # Rule 4: Command & Control (C2) Beacon
         elif evt_lower == "network_beacon" or (
-            "c2 channel" in details_lower or (dest_ip == "198.51.100.45" and "c2" in details_lower)
+            "c2 channel" in details_lower
         ):
             results.append({
                 "event_timestamp": dt,
@@ -510,14 +503,14 @@ class EventDetectionService:
                 "protocol": protocol or "HTTPS",
                 "port": port or 443,
                 "source_ip": source_ip or None,
-                "dest_ip": dest_ip or "198.51.100.45",
+                "dest_ip": dest_ip or None,
                 "username": user or None,
                 "action": action or "ALLOW",
                 "severity": "HIGH",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1071.001",
-                "source_asset_hint": asset_id or "PC-01",
-                "target_asset_hint": dest_ip or "198.51.100.45",
+                "source_asset_hint": asset_id or source_ip,
+                "target_asset_hint": dest_ip,
                 "normalized_details": {
                     "rule_id": "RULE_C2_BEACON",
                     "description": "Persistent outbound beacon to suspected adversary command-and-control server.",
@@ -536,13 +529,13 @@ class EventDetectionService:
                 "port": None,
                 "source_ip": source_ip or None,
                 "dest_ip": dest_ip or None,
-                "username": user or "SYSTEM",
+                "username": user or None,
                 "action": action or "SUSPICIOUS",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1003.001",
-                "source_asset_hint": asset_id or "PC-01",
-                "target_asset_hint": asset_id or "PC-01",
+                "source_asset_hint": asset_id or source_ip,
+                "target_asset_hint": asset_id or dest_ip,
                 "normalized_details": {
                     "rule_id": "RULE_LSASS_CRED_DUMP",
                     "description": "Unauthorized handle acquisition targeting lsass.exe process memory.",
@@ -562,13 +555,13 @@ class EventDetectionService:
                 "port": port or 445,
                 "source_ip": source_ip or None,
                 "dest_ip": dest_ip or None,
-                "username": user or "Administrator",
+                "username": user or None,
                 "action": action or ("CREATE_SERVICE" if is_crit else "AUTHENTICATE"),
                 "severity": "CRITICAL" if is_crit else "HIGH",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1021.002",
-                "source_asset_hint": source_ip or "PC-01",
-                "target_asset_hint": asset_id or "PC-02",
+                "source_asset_hint": source_ip,
+                "target_asset_hint": asset_id or dest_ip,
                 "normalized_details": {
                     "rule_id": "RULE_LATERAL_PSEXEC",
                     "description": "Lateral pivot via SMB admin share installation or NTLM pass-the-hash.",
@@ -587,13 +580,13 @@ class EventDetectionService:
                 "port": port or 5985,
                 "source_ip": source_ip or None,
                 "dest_ip": dest_ip or None,
-                "username": user or "svc_backup",
+                "username": user or None,
                 "action": action or "ELEVATE",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1021.006",
-                "source_asset_hint": source_ip or "PC-02",
-                "target_asset_hint": asset_id or "SERVER-01",
+                "source_asset_hint": source_ip,
+                "target_asset_hint": asset_id or dest_ip,
                 "normalized_details": {
                     "rule_id": "RULE_REMOTE_EXEC_WINRM",
                     "description": "Remote execution invoked across WinRM session targeting domain controller.",
@@ -612,13 +605,13 @@ class EventDetectionService:
                 "port": None,
                 "source_ip": source_ip or None,
                 "dest_ip": dest_ip or None,
-                "username": user or "SYSTEM",
+                "username": user or None,
                 "action": action or "EXPLOIT",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1003.006",
-                "source_asset_hint": asset_id or "SERVER-01",
-                "target_asset_hint": asset_id or "SERVER-01",
+                "source_asset_hint": asset_id or source_ip,
+                "target_asset_hint": asset_id or dest_ip,
                 "normalized_details": {
                     "rule_id": "RULE_DCSYNC_THEFT",
                     "description": "Active Directory replication protocol abused to extract credential database.",
@@ -637,13 +630,13 @@ class EventDetectionService:
                 "port": port or 1433,
                 "source_ip": source_ip or None,
                 "dest_ip": dest_ip or None,
-                "username": user or "db_owner",
+                "username": user or None,
                 "action": action or "QUERY",
                 "severity": "HIGH",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1005",
-                "source_asset_hint": source_ip or "SERVER-01",
-                "target_asset_hint": asset_id or "DATABASE",
+                "source_asset_hint": source_ip,
+                "target_asset_hint": asset_id or dest_ip,
                 "normalized_details": {
                     "rule_id": "RULE_DATABASE_BULK_QUERY",
                     "description": "Broad unauthorized extraction of sensitive customer PII and financial tables.",
@@ -653,7 +646,7 @@ class EventDetectionService:
 
         # Rule 10: Data Exfiltration Egress Burst
         elif evt_lower == "data_exfiltration" or (
-            "egress burst" in details_lower and ("198.51.100.45" in details_lower or "exfiltrat" in details_lower)
+            "egress burst" in details_lower
         ):
             results.append({
                 "event_timestamp": dt,
@@ -661,14 +654,14 @@ class EventDetectionService:
                 "protocol": protocol or "TLS",
                 "port": port or 443,
                 "source_ip": source_ip or None,
-                "dest_ip": dest_ip or "198.51.100.45",
-                "username": user or "postgres",
+                "dest_ip": dest_ip or None,
+                "username": user or None,
                 "action": action or "BURST_SEND",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1048",
-                "source_asset_hint": asset_id or "DATABASE",
-                "target_asset_hint": dest_ip or "198.51.100.45",
+                "source_asset_hint": asset_id or source_ip,
+                "target_asset_hint": dest_ip,
                 "normalized_details": {
                     "rule_id": "RULE_DATA_EXFILTRATION",
                     "description": "Multi-gigabyte encrypted egress burst directed to adversary destination.",
@@ -696,6 +689,8 @@ class EventDetectionService:
         dt = parse_iso_datetime(data.get("timestamp"))
         asset_id = str(data.get("asset_id", "")).strip()
         host_ip = str(data.get("host_ip", "")).strip()
+        edr_dest_ip = str(data.get("dest_ip", "")).strip()
+        edr_src_ip = str(data.get("source_ip", "") or data.get("remote_ip", "")).strip()
         user = str(data.get("user", "")).strip()
         evt_type = str(data.get("event_type", "")).strip().lower()
         proc_name = str(data.get("process_name", "")).strip().lower()
@@ -718,14 +713,14 @@ class EventDetectionService:
                 "protocol": "HTTPS",
                 "port": 443,
                 "source_ip": host_ip or None,
-                "dest_ip": "198.51.100.45",
+                "dest_ip": edr_dest_ip or None,
                 "username": user or None,
                 "action": action or "EXECUTE",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1059.001",
-                "source_asset_hint": asset_id or "PC-01",
-                "target_asset_hint": "198.51.100.45",
+                "source_asset_hint": asset_id or host_ip,
+                "target_asset_hint": edr_dest_ip or None,
                 "normalized_details": {
                     "rule_id": "RULE_EDR_OBFUSCATED_PWSH",
                     "process_name": data.get("process_name"),
@@ -751,8 +746,8 @@ class EventDetectionService:
                 "severity": "HIGH",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1105",
-                "source_asset_hint": asset_id or "PC-01",
-                "target_asset_hint": asset_id or "PC-01",
+                "source_asset_hint": asset_id or host_ip,
+                "target_asset_hint": asset_id or host_ip,
                 "normalized_details": {
                     "rule_id": "RULE_EDR_STAGING_PAYLOAD",
                     "process_name": data.get("process_name"),
@@ -772,13 +767,13 @@ class EventDetectionService:
                 "port": None,
                 "source_ip": host_ip or None,
                 "dest_ip": host_ip or None,
-                "username": user or "SYSTEM",
+                "username": user or None,
                 "action": action or "OPEN_PROCESS",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1003.001",
-                "source_asset_hint": asset_id or "PC-01",
-                "target_asset_hint": asset_id or "PC-01",
+                "source_asset_hint": asset_id or host_ip,
+                "target_asset_hint": asset_id or host_ip,
                 "normalized_details": {
                     "rule_id": "RULE_EDR_LSASS_HANDLE",
                     "process_name": data.get("process_name"),
@@ -796,15 +791,15 @@ class EventDetectionService:
                 "event_type": "Lateral_Movement_PsExec",
                 "protocol": "SMB",
                 "port": 445,
-                "source_ip": "10.0.1.15",
-                "dest_ip": host_ip or "10.0.1.28",
-                "username": user or "Administrator",
+                "source_ip": edr_src_ip or None,
+                "dest_ip": host_ip or None,
+                "username": user or None,
                 "action": action or "AUTHENTICATE",
                 "severity": "HIGH",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1021.002",
-                "source_asset_hint": "PC-01",
-                "target_asset_hint": asset_id or "PC-02",
+                "source_asset_hint": edr_src_ip or None,
+                "target_asset_hint": asset_id or host_ip,
                 "normalized_details": {
                     "rule_id": "RULE_EDR_LOGON_TYPE3",
                     "process_name": data.get("process_name"),
@@ -821,15 +816,15 @@ class EventDetectionService:
                 "event_type": "Lateral_Movement_PsExec",
                 "protocol": "SMB",
                 "port": 445,
-                "source_ip": "10.0.1.15",
-                "dest_ip": host_ip or "10.0.1.28",
-                "username": user or "Administrator",
+                "source_ip": edr_src_ip or None,
+                "dest_ip": host_ip or None,
+                "username": user or None,
                 "action": action or "REGISTER_SERVICE",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1021.002",
-                "source_asset_hint": "PC-01",
-                "target_asset_hint": asset_id or "PC-02",
+                "source_asset_hint": edr_src_ip or None,
+                "target_asset_hint": asset_id or host_ip,
                 "normalized_details": {
                     "rule_id": "RULE_EDR_PSEXEC_SERVICE",
                     "process_name": data.get("process_name"),
@@ -844,15 +839,15 @@ class EventDetectionService:
                 "event_type": "Remote_Execution_WinRM",
                 "protocol": "WinRM",
                 "port": 5985,
-                "source_ip": "10.0.1.28",
-                "dest_ip": host_ip or "10.0.2.5",
-                "username": user or "svc_backup",
+                "source_ip": edr_src_ip or None,
+                "dest_ip": host_ip or None,
+                "username": user or None,
                 "action": action or "REMOTE_EXEC",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1021.006",
-                "source_asset_hint": "PC-02",
-                "target_asset_hint": asset_id or "SERVER-01",
+                "source_asset_hint": edr_src_ip or None,
+                "target_asset_hint": asset_id or host_ip,
                 "normalized_details": {
                     "rule_id": "RULE_EDR_WINRM_EXEC",
                     "process_name": data.get("process_name"),
@@ -871,15 +866,15 @@ class EventDetectionService:
                 "event_type": "DCSync_Credential_Theft",
                 "protocol": "RPC",
                 "port": None,
-                "source_ip": host_ip or "10.0.2.5",
-                "dest_ip": host_ip or "10.0.2.5",
-                "username": user or "SYSTEM",
+                "source_ip": host_ip or None,
+                "dest_ip": host_ip or None,
+                "username": user or None,
                 "action": action or "REPLICATE_SECRETS",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1003.006",
-                "source_asset_hint": asset_id or "SERVER-01",
-                "target_asset_hint": asset_id or "SERVER-01",
+                "source_asset_hint": asset_id or host_ip,
+                "target_asset_hint": asset_id or host_ip,
                 "normalized_details": {
                     "rule_id": "RULE_EDR_MIMIKATZ_DCSYNC",
                     "process_name": data.get("process_name"),
@@ -897,15 +892,15 @@ class EventDetectionService:
                 "event_type": "Database_Bulk_Query",
                 "protocol": "TDS",
                 "port": 1433,
-                "source_ip": "10.0.2.5",
-                "dest_ip": host_ip or "10.0.3.100",
-                "username": user or "db_owner",
+                "source_ip": edr_src_ip or None,
+                "dest_ip": host_ip or None,
+                "username": user or None,
                 "action": action or "QUERY_EXECUTE",
                 "severity": "HIGH",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1005",
-                "source_asset_hint": "SERVER-01",
-                "target_asset_hint": asset_id or "DATABASE",
+                "source_asset_hint": edr_src_ip or None,
+                "target_asset_hint": asset_id or host_ip,
                 "normalized_details": {
                     "rule_id": "RULE_EDR_DB_QUERY",
                     "process_name": data.get("process_name"),
@@ -915,22 +910,22 @@ class EventDetectionService:
 
         # Rule EDR-9: Data Exfiltration via curl POST to External C2
         elif evt_type == "network_egress" and (
-            "curl" in cmdline and "198.51.100.45" in cmdline
+            "curl" in cmdline and ("-d " in cmdline or "--data" in cmdline or "-x post" in cmdline or "-f " in cmdline)
         ):
             results.append({
                 "event_timestamp": dt,
                 "event_type": "Data_Exfiltration",
                 "protocol": "HTTPS",
                 "port": 443,
-                "source_ip": host_ip or "10.0.3.100",
-                "dest_ip": "198.51.100.45",
-                "username": user or "postgres",
+                "source_ip": host_ip or None,
+                "dest_ip": edr_dest_ip or None,
+                "username": user or None,
                 "action": action or "EXFILTRATE",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1048",
-                "source_asset_hint": asset_id or "DATABASE",
-                "target_asset_hint": "198.51.100.45",
+                "source_asset_hint": asset_id or host_ip,
+                "target_asset_hint": edr_dest_ip or None,
                 "normalized_details": {
                     "rule_id": "RULE_EDR_CURL_EXFIL",
                     "process_name": data.get("process_name"),
@@ -1006,15 +1001,15 @@ class EventDetectionService:
                 "event_type": "Phishing_Email_Delivery",
                 "protocol": "SMTP",
                 "port": 25,
-                "source_ip": "198.51.100.45",
-                "dest_ip": "10.0.0.10",
-                "username": "billing@partner-invoice.org",
+                "source_ip": src_ip,
+                "dest_ip": dst_ip,
+                "username": user or None,
                 "action": "INSPECT",
                 "severity": "HIGH",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1566.001",
-                "source_asset_hint": "198.51.100.45",
-                "target_asset_hint": "MAIL-GW-01",
+                "source_asset_hint": src_ip or hostname or None,
+                "target_asset_hint": dst_ip or hostname or None,
                 "normalized_details": {
                     "rule_id": "RULE_SYSLOG_MAIL_ATTACHMENT",
                     "hostname": hostname,
@@ -1024,22 +1019,22 @@ class EventDetectionService:
 
         # Rule Syslog-2: Firewall C2 Threat Alert
         elif "threat=potential_c2" in msg_lower or (
-            "[firewall_alert]" in msg_lower and "198.51.100.45" in msg_body
+            "[firewall_alert]" in msg_lower and "c2" in msg_lower
         ):
             results.append({
                 "event_timestamp": dt,
                 "event_type": "C2_Network_Beacon",
                 "protocol": proto or "TCP",
                 "port": d_port or 443,
-                "source_ip": src_ip or "10.0.1.15",
-                "dest_ip": dst_ip or "198.51.100.45",
+                "source_ip": src_ip,
+                "dest_ip": dst_ip,
                 "username": user or None,
                 "action": action or "ACCEPT",
                 "severity": "HIGH",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1071.001",
-                "source_asset_hint": src_ip or "PC-01",
-                "target_asset_hint": dst_ip or "198.51.100.45",
+                "source_asset_hint": src_ip or hostname or None,
+                "target_asset_hint": dst_ip or hostname or None,
                 "normalized_details": {
                     "rule_id": "RULE_SYSLOG_FW_C2",
                     "hostname": hostname,
@@ -1049,22 +1044,22 @@ class EventDetectionService:
 
         # Rule Syslog-3: Internal SMB / Lateral Movement Probe
         elif "smb_v2_auth" in msg_lower or (
-            src_ip == "10.0.1.15" and dst_ip == "10.0.1.28" and d_port == 445
+            src_ip and dst_ip and src_ip != dst_ip and d_port == 445 and "auth" in msg_lower
         ):
             results.append({
                 "event_timestamp": dt,
                 "event_type": "Lateral_Movement_PsExec",
                 "protocol": "SMB",
                 "port": 445,
-                "source_ip": src_ip or "10.0.1.15",
-                "dest_ip": dst_ip or "10.0.1.28",
-                "username": user or "Administrator",
+                "source_ip": src_ip,
+                "dest_ip": dst_ip,
+                "username": user or None,
                 "action": action or "ACCEPT",
                 "severity": "HIGH",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1021.002",
-                "source_asset_hint": "PC-01",
-                "target_asset_hint": "PC-02",
+                "source_asset_hint": src_ip or hostname or None,
+                "target_asset_hint": dst_ip or hostname or None,
                 "normalized_details": {
                     "rule_id": "RULE_SYSLOG_SMB_LATERAL",
                     "hostname": hostname,
@@ -1074,22 +1069,22 @@ class EventDetectionService:
 
         # Rule Syslog-4: WinRM Session to Domain Controller
         elif "winrm_session" in msg_lower or (
-            d_port == 5985 and ("dc_protect" in msg_lower or dst_ip == "10.0.2.5")
+            d_port == 5985 and "dc_protect" in msg_lower
         ):
             results.append({
                 "event_timestamp": dt,
                 "event_type": "Remote_Execution_WinRM",
                 "protocol": "WinRM",
                 "port": 5985,
-                "source_ip": src_ip or "10.0.1.28",
-                "dest_ip": dst_ip or "10.0.2.5",
-                "username": user or "svc_backup",
+                "source_ip": src_ip,
+                "dest_ip": dst_ip,
+                "username": user or None,
                 "action": action or "ACCEPT",
                 "severity": "HIGH",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1021.006",
-                "source_asset_hint": "PC-02",
-                "target_asset_hint": "SERVER-01",
+                "source_asset_hint": src_ip or hostname or None,
+                "target_asset_hint": dst_ip or hostname or None,
                 "normalized_details": {
                     "rule_id": "RULE_SYSLOG_WINRM_DC",
                     "hostname": hostname,
@@ -1108,15 +1103,15 @@ class EventDetectionService:
                 "event_type": "DCSync_Credential_Theft",
                 "protocol": "RPC",
                 "port": None,
-                "source_ip": "10.0.2.5",
-                "dest_ip": "10.0.2.5",
-                "username": "SYSTEM",
+                "source_ip": src_ip,
+                "dest_ip": dst_ip,
+                "username": user or None,
                 "action": "EXPLOIT",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1003.006",
-                "source_asset_hint": "SERVER-01",
-                "target_asset_hint": "SERVER-01",
+                "source_asset_hint": src_ip or hostname or None,
+                "target_asset_hint": dst_ip or hostname or None,
                 "normalized_details": {
                     "rule_id": "RULE_SYSLOG_AUDIT_DCSYNC",
                     "hostname": hostname,
@@ -1134,15 +1129,15 @@ class EventDetectionService:
                 "event_type": "Database_Bulk_Query",
                 "protocol": "TDS",
                 "port": 1433,
-                "source_ip": "10.0.2.5",
-                "dest_ip": "10.0.3.100",
-                "username": user or "db_owner",
+                "source_ip": src_ip,
+                "dest_ip": dst_ip,
+                "username": user or None,
                 "action": "QUERY",
                 "severity": "HIGH",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1005",
-                "source_asset_hint": "SERVER-01",
-                "target_asset_hint": "DATABASE",
+                "source_asset_hint": src_ip or hostname or None,
+                "target_asset_hint": dst_ip or hostname or None,
                 "normalized_details": {
                     "rule_id": "RULE_SYSLOG_DB_AUDIT",
                     "hostname": hostname,
@@ -1154,22 +1149,21 @@ class EventDetectionService:
         elif (
             "[exfil_alert]" in msg_lower
             or "high_volume_egress" in msg_lower
-            or ("bytes=5153960755" in msg_body)
         ):
             results.append({
                 "event_timestamp": dt,
                 "event_type": "Data_Exfiltration",
                 "protocol": proto or "TCP",
                 "port": d_port or 443,
-                "source_ip": src_ip or "10.0.3.100",
-                "dest_ip": dst_ip or "198.51.100.45",
-                "username": user or "postgres",
+                "source_ip": src_ip,
+                "dest_ip": dst_ip,
+                "username": user or None,
                 "action": action or "ACCEPT",
                 "severity": "CRITICAL",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1048",
-                "source_asset_hint": "DATABASE",
-                "target_asset_hint": "198.51.100.45",
+                "source_asset_hint": src_ip or hostname or None,
+                "target_asset_hint": dst_ip or hostname or None,
                 "normalized_details": {
                     "rule_id": "RULE_SYSLOG_EXFIL_BURST",
                     "hostname": hostname,
@@ -1184,15 +1178,15 @@ class EventDetectionService:
                 "event_type": "Port_Scan",
                 "protocol": proto or "TCP",
                 "port": d_port or 22,
-                "source_ip": src_ip or "203.0.113.88",
-                "dest_ip": dst_ip or "192.168.1.1",
+                "source_ip": src_ip,
+                "dest_ip": dst_ip,
                 "username": None,
                 "action": "DROP",
                 "severity": "LOW",
                 "is_suspicious": True,
                 "mitre_technique_id": "T1046",
-                "source_asset_hint": src_ip or "203.0.113.88",
-                "target_asset_hint": "EDGE-FW-01",
+                "source_asset_hint": src_ip or hostname or None,
+                "target_asset_hint": dst_ip or hostname or None,
                 "normalized_details": {
                     "rule_id": "RULE_SYSLOG_PORT_SCAN",
                     "hostname": hostname,

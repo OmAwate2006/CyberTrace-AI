@@ -1,12 +1,12 @@
 """
 Application Configuration Module for CyberTrace AI.
-Loads database and application settings from the environment (.env).
+Loads application settings from the environment (optional backend/.env).
 """
 
+import json
 import os
 from pathlib import Path
 from dotenv import load_dotenv
-from sqlalchemy.engine import URL
 
 # Resolve backend root directory and load .env file
 BACKEND_DIR = Path(__file__).resolve().parent.parent.parent
@@ -23,12 +23,10 @@ class Settings:
     PROJECT_NAME: str = "AI-Powered Cyber Attack Investigation System"
     VERSION: str = "1.0.0"
 
-    # PostgreSQL Database Credentials
-    DB_HOST: str = os.getenv("DB_HOST", "localhost")
-    DB_PORT: str = os.getenv("DB_PORT", "5432")
-    DB_NAME: str = os.getenv("DB_NAME", "")
-    DB_USER: str = os.getenv("DB_USER", "")
-    DB_PASSWORD: str = os.getenv("DB_PASSWORD", "")
+    # Database: a single SQLite file inside the backend folder (no password needed).
+    # Override with DATABASE_URL in .env to use another database.
+    DATABASE_FILE: Path = Path(os.getenv("DATABASE_FILE", str(BACKEND_DIR / "cybertrace.db")))
+    DATABASE_URL: str = os.getenv("DATABASE_URL", "")
 
     # Security Log Upload Configuration
     MAX_UPLOAD_SIZE_BYTES: int = int(
@@ -57,45 +55,36 @@ class Settings:
         if origin.strip()
     ]
 
+    # Optional asset inventory: JSON object mapping internal IP -> hostname,
+    # e.g. {"10.0.1.15": "PC-01"}. Lets logs that only carry an IP resolve to a
+    # named host. Leave the file out to rely solely on hostnames found in logs.
+    ASSET_INVENTORY_FILE: Path = Path(
+        os.getenv("ASSET_INVENTORY_FILE", str(BACKEND_DIR / "asset_inventory.json"))
+    )
+
     def __init__(self) -> None:
-        self._validate()
+        self.KNOWN_ASSET_IPS: dict[str, str] = self._load_asset_inventory()
         # Ensure upload storage directory exists
         self.UPLOAD_STORAGE_DIR.mkdir(parents=True, exist_ok=True)
 
-    def _validate(self) -> None:
-        """Validate that all required database environment variables exist."""
-        required_fields = {
-            "DB_HOST": self.DB_HOST,
-            "DB_PORT": self.DB_PORT,
-            "DB_NAME": self.DB_NAME,
-            "DB_USER": self.DB_USER,
-            "DB_PASSWORD": self.DB_PASSWORD,
-        }
-        missing = [key for key, val in required_fields.items() if not val]
-        if missing:
-            raise ValueError(
-                f"Missing required database environment variable(s): {', '.join(missing)}. "
-                f"Please ensure they are defined in {ENV_PATH}"
-            )
-
+    def _load_asset_inventory(self) -> dict[str, str]:
+        if not self.ASSET_INVENTORY_FILE.is_file():
+            return {}
         try:
-            self.parsed_port = int(self.DB_PORT)
-        except ValueError as exc:
+            data = json.loads(self.ASSET_INVENTORY_FILE.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
             raise ValueError(
-                f"DB_PORT must be a valid integer, got '{self.DB_PORT}'"
+                f"Could not read asset inventory {self.ASSET_INVENTORY_FILE}: {exc}"
             ) from exc
+        if not isinstance(data, dict):
+            raise ValueError("Asset inventory must be a JSON object of ip -> hostname.")
+        return {str(ip).strip(): str(host).strip().upper() for ip, host in data.items()}
 
     @property
-    def database_url(self) -> URL:
-        """Construct PostgreSQL connection URL safely using SQLAlchemy URL.create()."""
-        return URL.create(
-            drivername="postgresql+psycopg",
-            username=self.DB_USER,
-            password=self.DB_PASSWORD,
-            host=self.DB_HOST,
-            port=self.parsed_port,
-            database=self.DB_NAME,
-        )
+    def database_url(self) -> str:
+        if self.DATABASE_URL:
+            return self.DATABASE_URL
+        return f"sqlite:///{self.DATABASE_FILE.resolve().as_posix()}"
 
 
 settings = Settings()

@@ -1,31 +1,19 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import {
-  LayoutDashboard,
-  UploadCloud,
-  FolderGit2,
-  Clock,
-  Share2,
-  GitCommit,
-  FileSearch,
-  Server,
-  FileText,
-  Shield,
-  Activity,
-  Cpu
+  Shield, LayoutDashboard, UploadCloud, Clock, Share2, GitCommit, Server, ListChecks, Activity, Database,
 } from 'lucide-react';
 
 const navItems = [
   { path: '/', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/upload', label: 'Upload Logs', icon: UploadCloud },
-  { path: '/investigations', label: 'Investigations', icon: FolderGit2 },
   { path: '/timeline', label: 'Event Timeline', icon: Clock },
   { path: '/attack-graph', label: 'Attack Graph', icon: Share2 },
   { path: '/attack-path', label: 'Attack Path', icon: GitCommit },
-  { path: '/evidence', label: 'Evidence & AI', icon: FileSearch },
   { path: '/risky-assets', label: 'Risky Assets', icon: Server },
+  { path: '/response-plan', label: 'Response Plan', icon: ListChecks },
   { path: '/ml-flow-analysis', label: 'ML Flow Analysis', icon: Activity },
-  { path: '/reports', label: 'Reports', icon: FileText },
+  { path: '/database', label: 'Database', icon: Database },
 ];
 
 export default function Sidebar() {
@@ -80,20 +68,8 @@ export default function Sidebar() {
         </nav>
       </div>
 
-      {/* System Status Footnote */}
-      <div className="p-3 border-top border-dark border-opacity-50 mt-auto bg-dark bg-opacity-25">
-        <div className="d-flex align-items-center justify-content-between mb-1">
-          <span className="text-muted-cyber font-mono" style={{ fontSize: '0.72rem' }}>
-            <Cpu size={12} className="me-1 text-cyan inline" />
-            AI Pipeline
-          </span>
-          <span className="cyber-badge cyber-badge-success" style={{ fontSize: '0.65rem' }}>
-            Active
-          </span>
-        </div>
-        <div className="text-muted-cyber font-mono" style={{ fontSize: '0.68rem' }}>
-          EDI Academic Project
-        </div>
+      <div className="p-3 mt-auto text-muted-cyber font-mono" style={{ fontSize: '0.68rem' }}>
+        EDI Academic Project
       </div>
     </aside>
   );

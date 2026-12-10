@@ -1,20 +1,25 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
+import ErrorBoundary from './ErrorBoundary';
 import Sidebar from './Sidebar';
 import Navbar from './Navbar';
-import DemoBanner from './DemoBanner';
+import { CaseProvider } from '../context/CaseContext';
 
 export default function Layout() {
+  const { pathname } = useLocation();
   return (
-    <div className="app-shell">
-      <Sidebar />
-      <div className="main-wrapper">
-        <DemoBanner />
-        <Navbar />
-        <main className="page-content">
-          <Outlet />
-        </main>
+    <CaseProvider>
+      <div className="app-shell">
+        <Sidebar />
+        <div className="main-wrapper">
+          <Navbar />
+          <main className="page-content">
+            <ErrorBoundary resetKey={pathname}>
+              <Outlet />
+            </ErrorBoundary>
+          </main>
+        </div>
       </div>
-    </div>
+    </CaseProvider>
   );
 }

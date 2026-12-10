@@ -142,7 +142,7 @@ export default function MLFlowAnalysis() {
                 <div className="text-light fw-bold font-mono mb-1">ADVISORY-ONLY PREDICTIONS</div>
                 <div className="text-muted-cyber">
                   Predictions are advisory signals only. This module does not automatically block
-                  traffic, modify investigations, or persist uploaded flow data to PostgreSQL.
+                  traffic, modify investigations, or store uploaded flow data in the database.
                 </div>
               </div>
             </div>
